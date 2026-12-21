@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文言文閱讀測驗練功房｜學思軒・航向偉大的國文航道</title>
+  <meta name="description" content="學思軒・龍門國中「文言文閱讀測驗練功房」整合首頁：串聯《論語》、《史記》、《世說新語》三大經典百篇闖關網站，收錄 30 大主題卷軸、300 篇精選原典選文與 1,207 題會考素養試題，支援即時跨典籍戰績同步、真人語音朗讀、全文白話翻譯、名師逐題詳解、個人錯題本與雲端學習護照。">
+
+  <!-- Google Fonts: 思源宋體、思源黑體與馬善政書法字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- 練功房總首頁樣式表 -->
+  <link rel="stylesheet" href="css/hub.css">
+</head>
+<body>
+
+  <!-- ==================== 頂部品牌導覽列 ==================== -->
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand-link" title="回到練功房頂部">
+        <img src="assets/logo-guowen-voyage.png" alt="航向偉大的國文航道 LOGO" class="brand-logo-thumb">
+        <div class="brand-text-group">
+          <div class="brand-title-row">
+            <span class="brand-title serif">文言文閱讀測驗練功房</span>
+            <span class="brand-pill">學思軒・航向國文航道</span>
+          </div>
+          <span class="brand-slogan">你不一定要很厲害才能開始，你要開始才能很厲害！</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" aria-label="首頁主要導覽">
+        <a href="#classics-section" class="nav-link">
+          <i data-lucide="book-open"></i> <span>三大典籍</span>
+        </a>
+        <a href="#voyage-route" class="nav-link">
+          <i data-lucide="compass"></i> <span>修練航道</span>
+        </a>
+        <a href="#features-section" class="nav-link">
+          <i data-lucide="sparkles"></i> <span>練功神器</span>
+        </a>
+        <button class="nav-status-pill" onclick="document.getElementById('fleet-dashboard').scrollIntoView({behavior:'smooth',block:'center'})" title="查看三典整合總戰績">
+          <span class="nav-status-dot"></span>
+          <span id="navStatusText">啟航新水手 · 0/300</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== Hero 航海旗艦橫幅 ==================== -->
+  <section class="hero-section" id="top">
+    <div class="hero-watermark calligraphy">航向國文</div>
+    <div class="hero-container">
+      <div class="hero-grid">
+        <!-- 左側文案與快速啟航按鈕 -->
+        <div>
+          <div class="hero-eyebrow serif">
+            <i data-lucide="anchor" style="width:15px;height:15px;"></i>
+            學思軒・龍門國中・國中會考文言文素養特訓艦隊
+          </div>
+          <h1 class="hero-title serif">
+            文言文閱讀測驗<span class="accent-gold">練功房</span>
+          </h1>
+          <p class="hero-subtitle">
+            集結<strong>《論語》</strong>、<strong>《史記》</strong>、<strong>《世說新語》</strong>三大會考必備經典，打造 <strong>30 大主題卷軸、300 篇精選原典、1,207 題素養試題</strong>！每篇皆備重點注釋、真人語音朗讀、交卷即時詳解與雲端學習護照，陪你從零開始一步步累積文言文實戰力。
+          </p>
+          <div class="hero-motto-quote serif">
+            <i data-lucide="ship" style="width:18px;height:18px;color:#fbbf24;flex-shrink:0;"></i>
+            <span>「你不一定要很厲害才能開始，你要開始才能很厲害！」</span>
+          </div>
+          <div class="hero-actions">
+            <button class="btn-hero primary" onclick="startOrResumeVoyage()">
+              <i data-lucide="compass" style="width:19px;height:19px;"></i>
+              <span id="heroStartLabel">立即展開國文航程</span>
+            </button>
+            <button class="btn-hero secondary" onclick="openRandomPicker()">
+              <i data-lucide="shuffle" style="width:17px;height:17px;"></i>
+              隨機抽一部典籍啟航
+            </button>
+            <a href="#voyage-route" class="btn-hero secondary">
+              <i data-lucide="map" style="width:17px;height:17px;"></i>
+              查看修練攻略
+            </a>
+          </div>
+        </div>
+
+        <!-- 右側：航向偉大的國文航道主視覺海報 -->
+        <div class="hero-visual-card">
+          <div class="hero-poster-frame">
+            <img src="assets/logo-guowen-voyage.png" alt="航向偉大的國文航道・龍門國中">
+          </div>
+          <div class="hero-visual-chips">
+            <div class="visual-chip">
+              <div class="visual-chip-num serif">3 部經典</div>
+              <div class="visual-chip-label">論語・史記・世說</div>
+            </div>
+            <div class="visual-chip">
+              <div class="visual-chip-num serif">300 篇</div>
+              <div class="visual-chip-label">30 大主題卷軸</div>
+            </div>
+            <div class="visual-chip">
+              <div class="visual-chip-num serif">1,207 題</div>
+              <div class="visual-chip-label">會考素養詳解</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 柔和海浪分隔線 -->
+    <svg class="hero-wave-bottom" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#faf8f3" d="M0,26 C240,56 480,2 720,26 C960,50 1200,8 1440,28 L1440,54 L0,54 Z"></path>
+    </svg>
+  </section>
+
+  <!-- ==================== 主內容區 ==================== -->
+  <main class="main-content">
+
+    <!-- 全航道跨典籍總戰績儀表板 -->
+    <section class="fleet-dashboard-wrap" id="fleet-dashboard" aria-label="全航道總戰績儀表板">
+      <div class="fleet-dashboard">
+        <div class="fleet-rank-box">
+          <div class="fleet-rank-emblem">
+            <i data-lucide="award" style="width:28px;height:28px;"></i>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+              <span class="fleet-rank-badge" id="fleetRankBadge">初登航道</span>
+              <span class="fleet-student-tag" id="fleetStudentTag" style="display:none;"></span>
+            </div>
+            <div class="fleet-rank-title serif" id="fleetRankTitle">啟航新水手</div>
+            <div class="fleet-rank-next" id="fleetRankNext">再通關 10 篇晉升「破浪書僮」</div>
+          </div>
+        </div>
+
+        <div class="fleet-metric">
+          <div class="fleet-metric-label">
+            <i data-lucide="flag" style="width:14px;height:14px;color:var(--ocean-primary);"></i>
+            三典總通關進度
+          </div>
+          <div class="fleet-metric-val"><strong id="fleetClearedVal">0</strong> <span>/ 300 篇</span></div>
+          <div class="progress-track"><div class="progress-fill" id="fleetClearedBar" style="width:0%"></div></div>
+        </div>
+
+        <div class="fleet-metric">
+          <div class="fleet-metric-label">
+            <i data-lucide="star" style="width:14px;height:14px;color:var(--gold-primary);"></i>
+            三典累計星數
+          </div>
+          <div class="fleet-metric-val" style="color:var(--gold-primary);"><strong id="fleetStarsVal">0</strong> <span>/ 900 ★</span></div>
+          <div class="progress-track"><div class="progress-fill gold" id="fleetStarsBar" style="width:0%"></div></div>
+        </div>
+
+        <div class="fleet-metric">
+          <div class="fleet-metric-label">
+            <i data-lucide="target" style="width:14px;height:14px;color:#047857;"></i>
+            全航道平均答對率
+          </div>
+          <div class="fleet-metric-val" style="color:#047857;"><strong id="fleetAccVal">--</strong></div>
+          <div class="fleet-metric-sub" id="fleetExtraSub">點選下方任一典籍立即展開航程</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 三大經典文言航道入口 ==================== -->
+    <section id="classics-section" aria-label="三大經典文言文閱測入口">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">
+            <i data-lucide="compass" style="width:15px;height:15px;"></i>
+            三大經典航道・一鍵直達闖關殿堂
+          </div>
+          <h2 class="section-title serif">選擇你的文言文修練典籍</h2>
+          <p class="section-desc">點選任一部經典即可進入專屬百篇闖關網站，所有答題紀錄、星數與錯題本皆自動於本機同步彙整。</p>
+        </div>
+
+        <div class="goal-filter-bar" role="group" aria-label="依學習目標推薦典籍">
+          <button class="goal-pill active" onclick="filterByGoal('all', this)">全部典籍 (3)</button>
+          <button class="goal-pill" onclick="filterByGoal('beginner', this)">🌱 新手打底</button>
+          <button class="goal-pill" onclick="filterByGoal('story', this)">🔥 故事史傳控</button>
+          <button class="goal-pill" onclick="filterByGoal('wit', this)">✨ 機智短篇控</button>
+        </div>
+      </div>
+
+      <div class="goal-tip-banner" id="goalTipBanner">
+        <i data-lucide="lightbulb" style="width:18px;height:18px;color:#d97706;flex-shrink:0;"></i>
+        <span id="goalTipText"></span>
+      </div>
+
+      <div class="books-grid">
+
+        <!-- 卡片 1：《論語》閱測 -->
+        <article class="book-card" data-book="lunyu">
+          <div class="book-card-banner">
+            <div class="book-watermark calligraphy">論語</div>
+            <div class="book-banner-top">
+              <span class="book-era-pill">春秋・儒家語錄</span>
+              <span class="book-recommend-tag">🌱 入門打底首選</span>
+            </div>
+            <div class="book-banner-head">
+              <svg class="book-seal-svg" viewBox="0 0 64 64" aria-label="論語學思軒印">
+                <rect x="3" y="3" width="58" height="58" rx="10" fill="#1e3a5f" stroke="#fde68a" stroke-width="2.5"/>
+                <rect x="8" y="8" width="48" height="48" rx="6" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-opacity="0.85"/>
+                <text x="32" y="29" text-anchor="middle" fill="#ffffff" font-family="'Noto Serif TC', serif" font-weight="900" font-size="18">論語</text>
+                <text x="32" y="49" text-anchor="middle" fill="#fde68a" font-family="'Noto Serif TC', serif" font-weight="900" font-size="16">百篇</text>
+              </svg>
+              <div>
+                <h3 class="book-name serif">挑戰百篇《論語》</h3>
+                <div class="book-tagline">杏壇儒學・會考文言闖關殿堂</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="book-card-body">
+            <div class="book-meta-strip">
+              <div class="meta-pill-box"><strong>10 卷</strong><span>主題卷軸</span></div>
+              <div class="meta-pill-box"><strong>100 篇</strong><span>原典選文</span></div>
+              <div class="meta-pill-box"><strong>400 題</strong><span>會考素養</span></div>
+            </div>
+
+            <p class="book-desc">
+              精選橫跨《論語》全二十篇的經典語錄與高頻成語，結合二十篇總覽速查、名／字互見對照與君子小人對舉破題心法，穩固文言文核心底氣！
+            </p>
+
+            <div class="book-tags">
+              <span class="book-tag">學而時習</span>
+              <span class="book-tag">吾日三省</span>
+              <span class="book-tag">和而不同</span>
+              <span class="book-tag">簞食瓢飲</span>
+              <span class="book-tag">因材施教</span>
+            </div>
+
+            <div class="book-progress-box">
+              <div class="book-progress-top">
+                <span class="book-rank-label"><i data-lucide="award" style="width:14px;height:14px;color:#1e3a5f;"></i> <span id="rank-lunyu">杏壇蒙童</span></span>
+                <span class="book-stars-label" id="stars-lunyu">0 / 300 ★</span>
+              </div>
+              <div class="book-progress-track">
+                <div class="book-progress-fill" id="bar-lunyu" style="width:0%"></div>
+              </div>
+              <div class="book-progress-meta">
+                <span id="meta-left-lunyu">已通關 0 / 100 篇 (0%)</span>
+                <span id="meta-right-lunyu">尚未啟航</span>
+              </div>
+            </div>
+
+            <div class="book-actions">
+              <a href="lunyu/index.html" class="btn-enter-book">
+                <i data-lucide="swords" style="width:17px;height:17px;"></i>
+                <span id="cta-lunyu">進入《論語》練功房</span>
+                <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+              </a>
+              <div class="book-sub-actions">
+                <button class="btn-book-outline" onclick="openVolumeModal('lunyu')">
+                  <i data-lucide="list-tree" style="width:15px;height:15px;"></i>
+                  預覽十大卷軸目錄
+                </button>
+                <a href="lunyu/index.html" target="_blank" rel="noopener" class="btn-book-outline" title="於新分頁開啟《論語》閱測">
+                  <i data-lucide="external-link" style="width:15px;height:15px;"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 卡片 2：《史記》閱測 -->
+        <article class="book-card" data-book="shiji">
+          <div class="book-card-banner">
+            <div class="book-watermark calligraphy">史記</div>
+            <div class="book-banner-top">
+              <span class="book-era-pill">先秦至西漢・史傳文學</span>
+              <span class="book-recommend-tag">🔥 故事史傳必挑戰</span>
+            </div>
+            <div class="book-banner-head">
+              <svg class="book-seal-svg" viewBox="0 0 64 64" aria-label="史記學思軒印">
+                <rect x="3" y="3" width="58" height="58" rx="10" fill="#991b1b" stroke="#fde68a" stroke-width="2.5"/>
+                <rect x="8" y="8" width="48" height="48" rx="6" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-opacity="0.85"/>
+                <text x="32" y="29" text-anchor="middle" fill="#fffbeb" font-family="'Noto Serif TC', serif" font-weight="900" font-size="18">史記</text>
+                <text x="32" y="49" text-anchor="middle" fill="#fde68a" font-family="'Noto Serif TC', serif" font-weight="900" font-size="16">百篇</text>
+              </svg>
+              <div>
+                <h3 class="book-name serif">挑戰百篇《史記》</h3>
+                <div class="book-tagline">太史公筆・國中會考文言闖關殿堂</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="book-card-body">
+            <div class="book-meta-strip">
+              <div class="meta-pill-box"><strong>10 卷</strong><span>歷史卷軸</span></div>
+              <div class="meta-pill-box"><strong>100 篇</strong><span>經典史傳</span></div>
+              <div class="meta-pill-box"><strong>407 題</strong><span>會考素養</span></div>
+            </div>
+
+            <p class="book-desc">
+              縱橫先秦哲思、春秋吳越、戰國四君、刺客游俠至楚漢爭霸與漢初名臣，透過精彩歷史情節鍛鍊主語還原、人物辨析與長文推論力！
+            </p>
+
+            <div class="book-tags">
+              <span class="book-tag">完璧歸趙</span>
+              <span class="book-tag">負荊請罪</span>
+              <span class="book-tag">鴻門宴</span>
+              <span class="book-tag">破釜沉舟</span>
+              <span class="book-tag">細柳治軍</span>
+            </div>
+
+            <div class="book-progress-box">
+              <div class="book-progress-top">
+                <span class="book-rank-label"><i data-lucide="award" style="width:14px;height:14px;color:#991b1b;"></i> <span id="rank-shiji">史館書僮</span></span>
+                <span class="book-stars-label" id="stars-shiji">0 / 300 ★</span>
+              </div>
+              <div class="book-progress-track">
+                <div class="book-progress-fill" id="bar-shiji" style="width:0%"></div>
+              </div>
+              <div class="book-progress-meta">
+                <span id="meta-left-shiji">已通關 0 / 100 篇 (0%)</span>
+                <span id="meta-right-shiji">尚未啟航</span>
+              </div>
+            </div>
+
+            <div class="book-actions">
+              <a href="shiji/index.html" class="btn-enter-book">
+                <i data-lucide="swords" style="width:17px;height:17px;"></i>
+                <span id="cta-shiji">進入《史記》練功房</span>
+                <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+              </a>
+              <div class="book-sub-actions">
+                <button class="btn-book-outline" onclick="openVolumeModal('shiji')">
+                  <i data-lucide="list-tree" style="width:15px;height:15px;"></i>
+                  預覽十大卷軸目錄
+                </button>
+                <a href="shiji/index.html" target="_blank" rel="noopener" class="btn-book-outline" title="於新分頁開啟《史記》閱測">
+                  <i data-lucide="external-link" style="width:15px;height:15px;"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 卡片 3：《世說新語》閱測 -->
+        <article class="book-card" data-book="shishuo">
+          <div class="book-card-banner">
+            <div class="book-watermark calligraphy">世說</div>
+            <div class="book-banner-top">
+              <span class="book-era-pill">漢末至東晉・志人小說</span>
+              <span class="book-recommend-tag">✨ 機智短篇超有趣</span>
+            </div>
+            <div class="book-banner-head">
+              <svg class="book-seal-svg" viewBox="0 0 64 64" aria-label="世說新語學思軒印">
+                <rect x="3" y="3" width="58" height="58" rx="10" fill="#0f766e" stroke="#ccfbf1" stroke-width="2.5"/>
+                <rect x="8" y="8" width="48" height="48" rx="6" fill="none" stroke="#e0f2fe" stroke-width="1.4" stroke-opacity="0.88"/>
+                <text x="32" y="29" text-anchor="middle" fill="#ffffff" font-family="'Noto Serif TC', serif" font-weight="900" font-size="18">世說</text>
+                <text x="32" y="49" text-anchor="middle" fill="#ccfbf1" font-family="'Noto Serif TC', serif" font-weight="900" font-size="16">百篇</text>
+              </svg>
+              <div>
+                <h3 class="book-name serif">挑戰百篇《世說新語》</h3>
+                <div class="book-tagline">魏晉風流・會考文言闖關殿堂</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="book-card-body">
+            <div class="book-meta-strip">
+              <div class="meta-pill-box"><strong>10 卷</strong><span>主題卷軸</span></div>
+              <div class="meta-pill-box"><strong>100 篇</strong><span>志人軼事</span></div>
+              <div class="meta-pill-box"><strong>400 題</strong><span>會考素養</span></div>
+            </div>
+
+            <p class="book-desc">
+              收錄南朝劉義慶筆下最雋永的魏晉名士言行，整合三十六門類目速查，從童蒙夙慧、言語機鋒到排調幽默，輕鬆攻克會考常出志人短文！
+            </p>
+
+            <div class="book-tags">
+              <span class="book-tag">小時了了</span>
+              <span class="book-tag">管寧割席</span>
+              <span class="book-tag">坦腹東床</span>
+              <span class="book-tag">雪夜訪戴</span>
+              <span class="book-tag">望梅止渴</span>
+            </div>
+
+            <div class="book-progress-box">
+              <div class="book-progress-top">
+                <span class="book-rank-label"><i data-lucide="award" style="width:14px;height:14px;color:#0f766e;"></i> <span id="rank-shishuo">竹林初客</span></span>
+                <span class="book-stars-label" id="stars-shishuo">0 / 300 ★</span>
+              </div>
+              <div class="book-progress-track">
+                <div class="book-progress-fill" id="bar-shishuo" style="width:0%"></div>
+              </div>
+              <div class="book-progress-meta">
+                <span id="meta-left-shishuo">已通關 0 / 100 篇 (0%)</span>
+                <span id="meta-right-shishuo">尚未啟航</span>
+              </div>
+            </div>
+
+            <div class="book-actions">
+              <a href="shishuo/index.html" class="btn-enter-book">
+                <i data-lucide="swords" style="width:17px;height:17px;"></i>
+                <span id="cta-shishuo">進入《世說新語》練功房</span>
+                <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+              </a>
+              <div class="book-sub-actions">
+                <button class="btn-book-outline" onclick="openVolumeModal('shishuo')">
+                  <i data-lucide="list-tree" style="width:15px;height:15px;"></i>
+                  預覽十大卷軸目錄
+                </button>
+                <a href="shishuo/index.html" target="_blank" rel="noopener" class="btn-book-outline" title="於新分頁開啟《世說新語》閱測">
+                  <i data-lucide="external-link" style="width:15px;height:15px;"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== 推薦修練航道 ==================== -->
+    <section class="voyage-guide-section" id="voyage-route" aria-label="文言文修練航道建議">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">
+            <i data-lucide="map" style="width:15px;height:15px;"></i>
+            循序漸進・三階段航線攻略
+          </div>
+          <h2 class="section-title serif">怎麼練最有效？文言航道三部曲</h2>
+          <p class="section-desc">每天只需花 5～8 分鐘完成 1～2 篇，搭配「重點注釋 → 獨立作答 → 白話對照與錯題複習」，文言語感就會自然養成！</p>
+        </div>
+      </div>
+
+      <div class="route-grid">
+        <div class="route-step-card step-1">
+          <span class="route-step-badge">第一航段・奠基語感</span>
+          <h3 class="route-step-title serif">《論語》掌握實詞與對舉句式</h3>
+          <p class="route-step-text">
+            從簡練的語錄體出發，熟悉高頻古今異義字與「君子／小人」對比結構，搭配二十篇速查，快速建立會考文言基礎盤。
+          </p>
+        </div>
+
+        <div class="route-step-card step-2">
+          <span class="route-step-badge">第二航段・長文敘事</span>
+          <h3 class="route-step-title serif">《史記》修練主語還原與推理</h3>
+          <p class="route-step-text">
+            藉由精彩歷史人物列傳，練習在長段落對話中追蹤人物稱謂、補回省略主語，全面突破會考中長篇文言文閱讀題組。
+          </p>
+        </div>
+
+        <div class="route-step-card step-3">
+          <span class="route-step-badge">第三航段・雋永機鋒</span>
+          <h3 class="route-step-title serif">《世說新語》精熟典故與弦外之音</h3>
+          <p class="route-step-text">
+            結合三十六門類目速查，讀懂魏晉名士言外機趣與成語原典本義，把會考最愛考的志人短文轉化為穩拿分強項。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 六大練功神器特色 ==================== -->
+    <section id="features-section" aria-label="練功房六大特色功能">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">
+            <i data-lucide="sparkles" style="width:15px;height:15px;"></i>
+            三典共用・全方位互動學習體驗
+          </div>
+          <h2 class="section-title serif">練功房六大必備神器</h2>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="unlock" style="width:20px;height:20px;"></i></div>
+          <div>
+            <h3 class="serif">依序闖關 ⇄ 自由探索</h3>
+            <p>支援每卷循序解鎖（答對 60% 過關），亦可一鍵切換自由探索，方便課堂導讀或針對弱點單元專攻。</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="volume-2" style="width:20px;height:20px;"></i></div>
+          <div>
+            <h3 class="serif">真人語音朗讀與字級調整</h3>
+            <p>內建中文語音朗讀（TTS）與三段式古文字級切換，邊聽邊讀培養斷句節奏感，護眼又順暢。</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="book-open-check" style="width:20px;height:20px;"></i></div>
+          <div>
+            <h3 class="serif">即時批改、譯文與名師詳解</h3>
+            <p>交卷立刻核對星等成績，同步解鎖全文白話翻譯、逐題名師解析與學思軒專屬答題訣竅。</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="book-x" style="width:20px;height:20px;"></i></div>
+          <div>
+            <h3 class="serif">智慧錯題本與星號收藏</h3>
+            <p>答錯題目自動收錄至錯題本，重練答對可自動移出；也能一鍵複製或匯出文字筆記考前衝刺。</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="award" style="width:20px;height:20px;"></i></div>
+          <div>
+            <h3 class="serif">古風證書圖卡與 CSV 成績單</h3>
+            <p>隨時在各典籍「護照／成績單」一鍵生成高解析古風 PNG 戰績證書，並可匯出百篇 Excel 成績明細。</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="cloud" style="width:20px;height:20px;"></i></div>
+          <div>
+            <h3 class="serif">免傳檔通行碼與雲端同步</h3>
+            <p>換裝置也不怕進度消失！支援進度通行碼跨裝置接關，亦可於本首頁頁尾一鍵備份三典總存檔。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 十卷目錄預覽 Modal ==================== -->
+  <div class="modal-backdrop" id="volModal" role="dialog" aria-modal="true" aria-labelledby="volModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header" id="volModalHeader">
+        <h3 class="serif" id="volModalTitle">十大主題卷軸總覽</h3>
+        <button class="modal-close-btn" onclick="closeVolumeModal()" aria-label="關閉視窗">
+          <i data-lucide="x" style="width:18px;height:18px;"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="volModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn-book-outline" onclick="closeVolumeModal()">先關閉預覽</button>
+        <a href="#" class="btn-enter-book" id="volModalGoBtn" style="width:auto;padding:0.62rem 1.25rem;background:var(--ocean-deep);">
+          立即前往練功房 ➔
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 隨機啟航抽籤 Modal ==================== -->
+  <div class="modal-backdrop" id="pickerModal" role="dialog" aria-modal="true" aria-labelledby="pickerModalTitle">
+    <div class="modal-dialog compact">
+      <div class="modal-header">
+        <h3 class="serif" id="pickerModalTitle">
+          <i data-lucide="compass" style="width:20px;height:20px;color:#fef08a;"></i>
+          今日航道指南針・隨機啟航
+        </h3>
+        <button class="modal-close-btn" onclick="closePickerModal()" aria-label="關閉視窗">
+          <i data-lucide="x" style="width:18px;height:18px;"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="picker-result-box">
+          <div class="picker-badge" id="pickerBadge">今日推薦航道</div>
+          <div class="picker-book-name serif" id="pickerBookName">挑戰百篇《論語》文言文閱讀測驗</div>
+          <div class="picker-vol-suggest" id="pickerVolSuggest">推薦起點：卷一</div>
+          <p class="picker-desc" id="pickerDesc"></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-book-outline" onclick="drawRandomVoyage()">
+          <i data-lucide="refresh-cw" style="width:15px;height:15px;"></i> 再抽一次
+        </button>
+        <a href="#" class="btn-enter-book" id="pickerGoBtn" style="width:auto;padding:0.62rem 1.3rem;">
+          立即啟航挑戰 ➔
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 溫暖人文書齋頁尾 ==================== -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-logos">
+        <!-- 學思軒陰刻白印 SVG -->
+        <svg width="46" height="46" viewBox="0 0 64 64" aria-label="學思軒白印">
+          <rect x="3" y="3" width="58" height="58" rx="10" fill="none" stroke="#fde68a" stroke-width="2.5"/>
+          <rect x="8" y="8" width="48" height="48" rx="6" fill="rgba(255,255,255,0.06)" stroke="#fde68a" stroke-width="1.2" stroke-opacity="0.65"/>
+          <text x="32" y="29" text-anchor="middle" fill="#ffffff" font-family="'Noto Serif TC', serif" font-weight="900" font-size="18">學思</text>
+          <text x="32" y="49" text-anchor="middle" fill="#fde68a" font-family="'Noto Serif TC', serif" font-weight="900" font-size="17">軒印</text>
+        </svg>
+        <div class="footer-slogan-text">只要有心，人人都是國文神</div>
+      </div>
+
+      <div class="footer-credit serif">
+        𖤐 本系統由學思軒黃于珊、王斐亭老師規劃設計 · 版權所有 © 2027 𖤐
+      </div>
+
+      <div class="footer-tools-row">
+        <button class="footer-link-btn" onclick="exportAllBooksBackup()">💾 匯出三典總存檔</button>
+        <button class="footer-link-btn" onclick="document.getElementById('hubImportInput').click()">📂 匯入三典總存檔</button>
+        <button class="footer-link-btn" onclick="manualRefreshStats()">🔄 重新整理戰績</button>
+        <input type="file" id="hubImportInput" accept=".json" style="display:none" onchange="importAllBooksBackup(event)">
+      </div>
+    </div>
+  </footer>
+
+  <!-- 浮動回頂端與 Toast 輕提示 -->
+  <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到頂部">
+    <i data-lucide="arrow-up" style="width:20px;height:20px;"></i>
+  </button>
+  <div class="toast" id="toastBox"></div>
+
+  <!-- 總首頁跨典籍同步與互動程式 -->
+  <script src="js/hub.js"></script>
+</body>
+</html>
