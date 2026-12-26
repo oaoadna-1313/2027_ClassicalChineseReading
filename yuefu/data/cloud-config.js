@@ -8,7 +8,7 @@
 
 window.YUEFU_CLOUD_CONFIG = {
   // 請將您的 GAS Web App 網址貼在這裡（例如："https://script.google.com/macros/s/AKfycb.../exec"）
-  gasUrl: "",
+  gasUrl: "https://script.google.com/macros/s/AKfycbw_CZJ2mFAKdDgadRNbzVEvZXKQ9-FV_g-NzBMzwfAILxKlXKer01MhluAv7g8V2I35Pw/exec",
 
   // 學生每次交卷後是否自動背景同步至 Google 試算表
   autoSyncOnSubmit: true,
