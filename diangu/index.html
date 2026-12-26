@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>挑戰五十篇《歷史人物典故》文言文閱讀測驗｜學思軒・青史典故會考闖關殿堂</title>
+  <meta name="description" content="專為國中生設計的五十篇《歷史人物典故》文言文閱讀測驗闖關平台：五大主題卷軸、50 篇精選原典故事、200 題會考素養試題，整合 50 則成語典故速查圖鑑、即時核對成績、全文白話翻譯、名師逐題詳解、學思軒答題訣竅、真人語音朗讀、個人錯題本與 Google 試算表雲端同步。">
+
+  <!-- Google Fonts: 思源宋體、思源黑體與馬善政書法字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- 全站樣式表 -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==================== 頂部品牌導覽列 ==================== -->
+  <header>
+    <div class="nav-container">
+      <div class="brand-group" onclick="switchView('map')" title="回到五十篇闖關地圖">
+        <!-- 學思軒青銅赤赭鎏金陽刻印章 SVG -->
+        <svg class="brand-seal-svg" viewBox="0 0 64 64" aria-label="學思軒印章">
+          <rect x="3" y="3" width="58" height="58" rx="10" fill="#7c2d12" stroke="#571e0b" stroke-width="2.5"/>
+          <rect x="7.5" y="7.5" width="49" height="49" rx="6" fill="none" stroke="#fde68a" stroke-width="1.6" stroke-opacity="0.9"/>
+          <text x="32" y="29" text-anchor="middle" fill="#ffffff" font-family="'Noto Serif TC', serif" font-weight="900" font-size="18">學思</text>
+          <text x="32" y="49" text-anchor="middle" fill="#fde68a" font-family="'Noto Serif TC', serif" font-weight="900" font-size="17">軒印</text>
+        </svg>
+        <div class="brand-title-wrap">
+          <span class="brand-title serif">歷史人物典故五十篇</span>
+          <span class="brand-sub-pill">青史人物・成語原典闖關殿堂</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="主要導覽">
+        <a href="../index.html" class="nav-btn" style="text-decoration:none;" title="回到文言文閱讀測驗練功房總首頁">
+          <i data-lucide="home"></i> 練功房首頁
+        </a>
+        <button class="nav-btn active" id="nav-map" onclick="switchView('map')">
+          <i data-lucide="map"></i> 闖關地圖
+        </button>
+        <button class="nav-btn" id="nav-strategy" onclick="switchView('strategy')">
+          <i data-lucide="lightbulb"></i> 破題錦囊
+        </button>
+        <button class="nav-btn" id="nav-wrongbook" onclick="switchView('wrongbook')">
+          <i data-lucide="book-x"></i> 錯題本
+          <span class="nav-badge" id="navWrongCount">0</span>
+        </button>
+        <button class="nav-btn" id="nav-favorites" onclick="switchView('favorites')">
+          <i data-lucide="star"></i> 收藏
+          <span class="nav-badge" id="navFavCount">0</span>
+        </button>
+        <button class="nav-btn passport-nav-btn" id="nav-passport" onclick="switchView('passport')" title="班級座號設定、戰績證書圖卡、CSV成績單、通行碼與雲端同步">
+          <span class="cloud-dot" id="navCloudDot"></span>
+          <i data-lucide="id-card"></i>
+          <span id="navProfileLabel">護照／成績單</span>
+        </button>
+        <button class="mode-toggle-btn" id="btnModeToggle" onclick="toggleUnlockMode()" title="切換依序闖關或自由探索模式">
+          <i data-lucide="lock"></i>
+          <span id="modeToggleText">依序闖關</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== Hero 旗艦橫幅與戰績儀表板 ==================== -->
+  <section class="hero-section" id="heroSection">
+    <div class="hero-watermark calligraphy">青史・典故</div>
+    <div class="hero-container">
+      <div class="hero-top">
+        <div class="hero-category-pill serif">
+          <i data-lucide="scroll-text" style="width:15px;height:15px;"></i>
+          學思軒・國中國文歷史人物典故閱讀素養特訓計畫
+        </div>
+        <h1 class="hero-title serif">挑戰五十篇《歷史人物典故》文言文閱讀測驗</h1>
+        <p class="hero-subtitle">
+          精選橫跨春秋戰國至唐宋的 <strong>50 則</strong>經典歷史人物成語原典（涵蓋《史記》、《左傳》、《戰國策》、《晉書》、《後漢書》、《宋史》等名著），分為 <strong>5 大主題卷軸</strong>由淺入深闖關！每篇附重點注釋、真人語音朗讀與 4 題會考素養試題，交卷立即核對成績並解鎖<strong>全文白話翻譯、名師逐題詳解與學思軒答題訣竅</strong>。
+        </p>
+        <div class="hero-actions">
+          <button class="btn-hero primary" onclick="continueChallenge()">
+            <i data-lucide="swords" style="width:18px;height:18px;"></i>
+            <span id="continueBtnLabel">開始第一關挑戰</span>
+          </button>
+          <button class="btn-hero secondary" onclick="randomChallenge()">
+            <i data-lucide="shuffle" style="width:17px;height:17px;"></i>
+            隨機抽一篇挑戰
+          </button>
+          <button class="btn-hero secondary" onclick="switchView('strategy')">
+            <i data-lucide="compass" style="width:17px;height:17px;"></i>
+            破題心法・50典故速查
+          </button>
+        </div>
+      </div>
+
+      <!-- 個人闖關戰績儀表板 -->
+      <div class="dashboard-bar">
+        <div class="rank-box">
+          <div class="rank-emblem">
+            <i data-lucide="award" style="width:28px;height:28px;"></i>
+          </div>
+          <div>
+            <div class="rank-label" id="rankBadgeLabel">初入青史</div>
+            <div class="rank-title serif" id="rankTitleText">竹簡初學</div>
+            <div class="rank-next" id="rankNextHint">再過 3 關晉升「典故書僮」</div>
+          </div>
+        </div>
+
+        <div class="stat-metric">
+          <div class="stat-metric-label">五十篇通關進度</div>
+          <div class="stat-metric-val"><strong id="statCleared">0</strong> <span>/ 50 篇</span></div>
+          <div class="progress-track"><div class="progress-fill" id="statClearedBar" style="width:0%"></div></div>
+        </div>
+
+        <div class="stat-metric">
+          <div class="stat-metric-label">累計獲得星數</div>
+          <div class="stat-metric-val" style="color:var(--secondary);"><strong id="statStars">0</strong> <span>/ 150 ★</span></div>
+          <div class="progress-track"><div class="progress-fill" id="statStarsBar" style="width:0%"></div></div>
+        </div>
+
+        <div class="stat-metric">
+          <div class="stat-metric-label">平均答對率</div>
+          <div class="stat-metric-val" style="color:#047857;"><strong id="statAccuracy">--</strong><span>%</span></div>
+          <div style="font-size:0.75rem;color:var(--gray);margin-top:0.2rem;" id="statTotalAttempts">尚未作答任何篇目</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 主要互動內容區 ==================== -->
+  <main>
+
+    <!-- 視圖一：五大卷五十篇闖關地圖 -->
+    <section id="view-map" class="view-panel active">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title serif">
+            <i data-lucide="map-pinned" style="color:var(--primary);"></i>
+            五大青史主題卷軸・五十篇闖關地圖
+          </h2>
+          <p class="section-subtitle" id="mapModeDesc">
+            目前為「依序闖關模式」：每卷第 1 篇預設開啟，答對率達 60% 即過關並解鎖下一篇（右上角可切換自由探索）。
+          </p>
+        </div>
+      </div>
+
+      <!-- 五卷快速導覽格 -->
+      <div class="volume-tabs-grid" id="volumeTabsGrid"></div>
+
+      <!-- 搜尋與篩選列 -->
+      <div class="filter-bar">
+        <div class="search-box">
+          <i data-lucide="search"></i>
+          <input type="text" id="mapSearchInput" placeholder="搜尋成語、歷史人物、篇名或出處（如：韓信、諸葛亮、完璧歸趙、破釜沉舟、史記）..." oninput="renderStageGrid()">
+        </div>
+        <div class="filter-chips" id="filterChips">
+          <button class="filter-chip active" data-filter="all" onclick="setMapFilter('all', this)">本卷全部</button>
+          <button class="filter-chip" data-filter="all50" onclick="setMapFilter('all50', this)">全站五十篇</button>
+          <button class="filter-chip" data-filter="uncleared" onclick="setMapFilter('uncleared', this)">待挑戰</button>
+          <button class="filter-chip" data-filter="cleared" onclick="setMapFilter('cleared', this)">已通關</button>
+          <button class="filter-chip" data-filter="diff1" onclick="setMapFilter('diff1', this)">★ 入門</button>
+          <button class="filter-chip" data-filter="diff2" onclick="setMapFilter('diff2', this)">★★ 進階</button>
+          <button class="filter-chip" data-filter="diff3" onclick="setMapFilter('diff3', this)">★★★ 挑戰</button>
+        </div>
+      </div>
+
+      <!-- 當前卷軸資訊橫幅 -->
+      <div class="volume-banner" id="volumeBanner"></div>
+
+      <!-- 關卡卡片列表 -->
+      <div class="stages-grid" id="stagesGrid"></div>
+    </section>
+
+    <!-- 視圖二：單篇文言文閱讀測驗與即時核對區 -->
+    <section id="view-quiz" class="view-panel">
+      <div class="quiz-topbar">
+        <button class="btn-back-map" onclick="backToMap()">
+          <i data-lucide="arrow-left" style="width:16px;height:16px;"></i>
+          返回闖關地圖
+        </button>
+        <div class="quiz-nav-arrows">
+          <button class="btn-back-map" id="btnPrevPassage" onclick="goAdjacentPassage(-1)">
+            <i data-lucide="chevron-left" style="width:16px;height:16px;"></i> 上一篇
+          </button>
+          <button class="btn-back-map" id="btnNextPassage" onclick="goAdjacentPassage(1)">
+            下一篇 <i data-lucide="chevron-right" style="width:16px;height:16px;"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="quiz-workspace">
+        <!-- 左欄：文言文原文、注釋、工具列、交卷後白話翻譯與訣竅 -->
+        <article class="passage-panel">
+          <div class="passage-header">
+            <div class="passage-badges" id="qzBadges"></div>
+            <div class="passage-title-row">
+              <div>
+                <h2 class="passage-title serif" id="qzTitle">載入中...</h2>
+                <div class="passage-source" id="qzSource"></div>
+              </div>
+              <button class="star-fav-btn" id="qzFavBtn" onclick="toggleCurrentFavorite()" title="收藏本篇">★</button>
+            </div>
+          </div>
+
+          <div class="passage-tools">
+            <button class="tool-chip" id="btnTTS" onclick="toggleTTS()">
+              <i data-lucide="volume-2"></i>
+              <span id="ttsBtnText">朗讀原文</span>
+            </button>
+            <button class="tool-chip" id="btnFontSize" onclick="cycleFontSize()">
+              <i data-lucide="type"></i>
+              <span id="fontSizeLabel">字級：標準</span>
+            </button>
+            <button class="tool-chip active" id="btnToggleNotes" onclick="toggleNotesVisibility()">
+              <i data-lucide="book-open"></i>
+              <span>重點注釋</span>
+            </button>
+          </div>
+
+          <div class="classical-text-box" id="qzClassicalText"></div>
+
+          <!-- 重點注釋 -->
+          <div class="notes-card">
+            <div class="notes-card-title" onclick="toggleNotesVisibility()">
+              <span>📌 重點字詞注釋（點擊可收合／展開）</span>
+              <span id="notesToggleIcon">▾</span>
+            </div>
+            <div class="notes-list" id="qzNotesList"></div>
+          </div>
+
+          <!-- 交卷後顯示：全文白話翻譯與答題訣竅 -->
+          <div class="post-submit-study" id="postSubmitStudy">
+            <div class="translation-box">
+              <div class="study-box-title serif">
+                <i data-lucide="languages" style="width:18px;height:18px;"></i>
+                全文白話翻譯
+              </div>
+              <div class="translation-text" id="qzTranslation"></div>
+            </div>
+
+            <div class="tips-box">
+              <div class="study-box-title serif">
+                <i data-lucide="sparkles" style="width:18px;height:18px;"></i>
+                學思軒・典故閱讀答題訣竅
+              </div>
+              <ul class="tips-list" id="qzTipsList"></ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 右欄：4 題選擇題、交卷按鈕與即刻批改詳解 -->
+        <div class="questions-panel">
+          <!-- 交卷結算總結橫幅 -->
+          <div class="result-summary-card" id="resultSummaryCard">
+            <div class="result-top-row">
+              <div>
+                <div class="result-badge-title serif" id="resBadgeTitle">🎉 恭喜過關！</div>
+                <div class="result-score-line" id="resScoreLine"></div>
+              </div>
+              <div class="result-stars-big" id="resStarsBig">★★★</div>
+            </div>
+            <div class="result-actions">
+              <button class="btn-hero primary" id="btnNextStageAfterPass" onclick="goNextUnlockedStage()">
+                <i data-lucide="arrow-right-circle" style="width:18px;height:18px;"></i>
+                挑戰下一關
+              </button>
+              <button class="btn-hero secondary" onclick="retryCurrentPassage()">
+                <i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i>
+                重新作答本篇
+              </button>
+              <button class="btn-hero secondary" onclick="scrollToStudyPanel()">
+                <i data-lucide="book-open-check" style="width:16px;height:16px;"></i>
+                查看翻譯與訣竅
+              </button>
+              <button class="btn-hero secondary" onclick="switchView('passport')">
+                <i data-lucide="award" style="width:16px;height:16px;"></i>
+                戰績證書／成績單
+              </button>
+            </div>
+          </div>
+
+          <!-- 題目清單容器 -->
+          <div id="qzQuestionsList" style="display:flex;flex-direction:column;gap:1rem;"></div>
+
+          <!-- 底部交卷操作列 -->
+          <div class="submit-bar" id="submitBar">
+            <div class="submit-progress-text" id="submitProgressText">已作答 0 / 4 題</div>
+            <button class="btn-submit-quiz" id="btnSubmitQuiz" onclick="submitCurrentQuiz()">
+              <i data-lucide="check-circle-2" style="width:19px;height:19px;"></i>
+              交卷核對成績與詳解
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 視圖三：學思軒破題錦囊、50則歷史人物典故速查圖鑑與青史稱號體系 -->
+    <section id="view-strategy" class="view-panel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title serif">
+            <i data-lucide="lightbulb" style="color:var(--accent);"></i>
+            學思軒《歷史人物典故》會考五大破題錦囊
+          </h2>
+          <p class="section-subtitle">
+            掌握「人物還原、易混辨析、原典流變、轉折因果、情境遷移」五大秘訣，一眼識破史傳典故會考陷阱！
+          </p>
+        </div>
+        <button class="btn-back-map" onclick="switchView('map')">
+          <i data-lucide="map" style="width:16px;height:16px;"></i> 回到闖關地圖
+        </button>
+      </div>
+
+      <div class="strategy-grid" id="strategyGrid"></div>
+
+      <!-- 50 則歷史人物典故成語速查圖鑑 -->
+      <div class="cat20-showcase">
+        <div class="cat20-head">
+          <div>
+            <h3 class="serif" style="font-size:1.25rem;color:var(--primary-dark);display:flex;align-items:center;gap:0.45rem;">
+              <i data-lucide="library" style="color:var(--primary);"></i>
+              50 則歷史人物典故成語速查圖鑑（點擊卡片可直達該關卡）
+            </h3>
+            <p style="font-size:0.86rem;color:var(--slate);margin-top:0.2rem;">
+              完整收錄 50 則經典成語對應之歷史人物、古籍原典與現代釋義，考前快速複習並一鍵切換閱讀測驗！
+            </p>
+          </div>
+          <div class="cat20-search-wrap">
+            <i data-lucide="search" style="width:16px;height:16px;color:var(--gray);"></i>
+            <input type="text" id="idiom50SearchInput" placeholder="快篩成語、歷史人物或原典（如：韓信、孔子、史記、卷三）..." oninput="renderIdioms50()">
+          </div>
+        </div>
+        <div class="cat20-grid" id="idiom50Grid"></div>
+      </div>
+
+      <div class="ranks-showcase">
+        <h3 class="serif" style="font-size:1.25rem;color:var(--primary-dark);display:flex;align-items:center;gap:0.45rem;">
+          <i data-lucide="award" style="color:var(--secondary);"></i>
+          青史典故稱號晉升體系（依累計通關篇數解鎖）
+        </h3>
+        <div class="ranks-grid" id="ranksGrid"></div>
+      </div>
+    </section>
+
+    <!-- 視圖四：個人錯題本 -->
+    <section id="view-wrongbook" class="view-panel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title serif">
+            <i data-lucide="book-x" style="color:var(--danger);"></i>
+            我的《歷史人物典故》文言文錯題本
+          </h2>
+          <p class="section-subtitle">
+            系統自動收錄你曾經答錯的會考題目，隨時回顧名師詳解並一鍵回到該篇重練！
+          </p>
+        </div>
+        <button class="btn-back-map" onclick="switchView('map')">
+          <i data-lucide="map" style="width:16px;height:16px;"></i> 回到闖關地圖
+        </button>
+      </div>
+
+      <div class="wb-toolbar">
+        <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+          <strong style="color:var(--primary-dark);" id="wbSummaryText">目前共收錄 0 題錯題</strong>
+          <label style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.86rem;color:var(--slate);cursor:pointer;">
+            <input type="checkbox" id="wbAutoRemove" checked onchange="saveSettings()">
+            重練答對時自動移出錯題本
+          </label>
+        </div>
+        <div class="wb-actions">
+          <button class="wb-btn copy" onclick="copyWrongBook()">📋 複製全部錯題</button>
+          <button class="wb-btn download" onclick="downloadWrongBook()">💾 下載 TXT 筆記</button>
+          <button class="wb-btn clear" onclick="clearWrongBook()">🧹 清空錯題本</button>
+        </div>
+      </div>
+
+      <div class="wb-list" id="wrongBookList"></div>
+    </section>
+
+    <!-- 視圖五：星號收藏篇目 -->
+    <section id="view-favorites" class="view-panel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title serif">
+            <i data-lucide="star" style="color:#d97706;"></i>
+            我的星號收藏篇目
+          </h2>
+          <p class="section-subtitle">
+            將特別喜愛、經典必考或想考前再讀一遍的歷史人物典故加入星號收藏，隨時複習！
+          </p>
+        </div>
+        <button class="btn-back-map" onclick="switchView('map')">
+          <i data-lucide="map" style="width:16px;height:16px;"></i> 回到闖關地圖
+        </button>
+      </div>
+      <div class="stages-grid" id="favoritesGrid"></div>
+    </section>
+
+    <!-- 視圖六：學習護照・成績單・跨裝置同步中心 -->
+    <section id="view-passport" class="view-panel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title serif">
+            <i data-lucide="id-card" style="color:var(--primary);"></i>
+            學習護照・戰績證書與跨裝置同步中心
+          </h2>
+          <p class="section-subtitle">
+            填寫班級座號姓名，即可下載青史古風戰績證書圖片與 CSV 成績明細、複製進度通行碼，或連結 Google 試算表雲端自動接關！
+          </p>
+        </div>
+        <button class="btn-back-map" onclick="switchView('map')">
+          <i data-lucide="map" style="width:16px;height:16px;"></i> 回到闖關地圖
+        </button>
+      </div>
+
+      <div class="passport-grid">
+        <!-- 左欄：學生資料 + 雲端同步 + 進度通行碼 -->
+        <div class="passport-col">
+          <!-- 卡片 1：學生基本資料與 Google 試算表雲端同步 -->
+          <div class="passport-card">
+            <div class="passport-card-head">
+              <div class="passport-card-title serif">
+                <i data-lucide="user-check" style="width:20px;height:20px;"></i>
+                一、學生資料與雲端自動同步（GAS）
+              </div>
+              <span class="tag-pill" id="cloudModeBadge">本機模式</span>
+            </div>
+
+            <div class="profile-form-grid">
+              <div class="form-field">
+                <label for="inputClassName">班級</label>
+                <input type="text" id="inputClassName" placeholder="例如：801" maxlength="16">
+              </div>
+              <div class="form-field">
+                <label for="inputSeatNo">座號</label>
+                <input type="text" id="inputSeatNo" placeholder="例如：05" maxlength="8">
+              </div>
+              <div class="form-field">
+                <label for="inputStudentName">姓名</label>
+                <input type="text" id="inputStudentName" placeholder="例如：王小明" maxlength="16">
+              </div>
+            </div>
+
+            <div class="passport-btn-row">
+              <button class="p-btn primary" onclick="saveStudentProfile()">
+                <i data-lucide="save" style="width:15px;height:15px;"></i> 儲存身分並更新證書
+              </button>
+              <button class="p-btn blue" id="btnCloudLoad" onclick="cloudLoadProgress()">
+                <i data-lucide="cloud-download" style="width:15px;height:15px;"></i> 從雲端載入接關
+              </button>
+              <button class="p-btn emerald" id="btnCloudSync" onclick="cloudSyncNow()">
+                <i data-lucide="cloud-upload" style="width:15px;height:15px;"></i> 立即同步雲端
+              </button>
+            </div>
+
+            <div class="cloud-status-box offline" id="cloudStatusBox">
+              正在檢查雲端連線設定...
+            </div>
+          </div>
+
+          <!-- 卡片 2：免傳檔・一鍵複製「進度通行碼」 -->
+          <div class="passport-card indigo-top">
+            <div class="passport-card-head">
+              <div class="passport-card-title serif" style="color:var(--secondary-dark);">
+                <i data-lucide="key-round" style="width:20px;height:20px;"></i>
+                二、免傳檔跨裝置「進度通行碼」
+              </div>
+              <span class="tag-pill diff-2">離線也能換裝置接關</span>
+            </div>
+
+            <p style="font-size:0.85rem;color:var(--slate);margin-bottom:0.65rem;">
+              <strong>📤 帶走進度：</strong>點下方複製這串通行碼，貼到 LINE Keep 或記事本；換手機／電腦後貼回下方即可瞬間恢復全部通關紀錄與錯題本！
+            </p>
+            <textarea class="passcode-textarea" id="passcodeOutput" readonly onclick="this.select()"></textarea>
+            <div class="passport-btn-row">
+              <button class="p-btn primary" onclick="copyProgressPasscode()">
+                <i data-lucide="copy" style="width:15px;height:15px;"></i> 一鍵複製我的進度通行碼
+              </button>
+              <button class="p-btn outline" onclick="refreshPasscodeOutput()">
+                <i data-lucide="refresh-cw" style="width:15px;height:15px;"></i> 重新產生
+              </button>
+            </div>
+
+            <hr class="passcode-divider">
+
+            <p style="font-size:0.85rem;color:var(--slate);margin-bottom:0.65rem;">
+              <strong>📥 還原進度：</strong>將別台裝置複製的 <code>DG50:...</code> 通行碼貼在此處，點擊合併載入（自動保留各篇最高分與最大星數）：
+            </p>
+            <textarea class="passcode-textarea" id="passcodeInput" placeholder="請貼上 DG50:... 開頭的進度通行碼"></textarea>
+            <div class="passport-btn-row">
+              <button class="p-btn emerald" onclick="applyProgressPasscode('merge')">
+                <i data-lucide="git-merge" style="width:15px;height:15px;"></i> 智慧合併進度（推薦）
+              </button>
+              <button class="p-btn outline" onclick="applyProgressPasscode('replace')">
+                <i data-lucide="replace" style="width:15px;height:15px;"></i> 完全覆蓋還原
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右欄：古風戰績證書圖卡預覽 & PNG / CSV 匯出 -->
+        <div class="passport-col">
+          <div class="passport-card amber-top">
+            <div class="passport-card-head">
+              <div class="passport-card-title serif" style="color:var(--primary-dark);">
+                <i data-lucide="award" style="width:20px;height:20px;"></i>
+                三、青史古風戰績證書圖片 ＆ CSV 成績明細
+              </div>
+              <span class="tag-pill idiom">作業繳交／學習歷程專用</span>
+            </div>
+
+            <p style="font-size:0.86rem;color:var(--slate);margin-bottom:0.85rem;">
+              填寫左側「班級、座號、姓名」後，下方證書將自動署名並附上五卷通關進度與核驗碼，可直接下載 PNG 圖片繳交至 Google Classroom／酷課雲，或匯出完整五十篇 CSV 成績表！
+            </p>
+
+            <div class="cert-preview-wrap">
+              <canvas id="certCanvas" width="1200" height="1620"></canvas>
+            </div>
+
+            <div class="passport-btn-row" style="justify-content:center;">
+              <button class="p-btn primary" onclick="downloadCertificatePNG()">
+                <i data-lucide="image-down" style="width:16px;height:16px;"></i> 下載戰績證書圖片 (.png)
+              </button>
+              <button class="p-btn emerald" onclick="downloadGradesCSV()">
+                <i data-lucide="file-spreadsheet" style="width:16px;height:16px;"></i> 匯出五十篇成績明細 (.csv)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 溫暖人文書齋頁尾 ==================== -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-logos">
+        <!-- 學思軒陰刻白印 SVG -->
+        <svg width="46" height="46" viewBox="0 0 64 64" aria-label="學思軒白印">
+          <rect x="3" y="3" width="58" height="58" rx="10" fill="none" stroke="#fde68a" stroke-width="2.5"/>
+          <rect x="8" y="8" width="48" height="48" rx="6" fill="rgba(255,255,255,0.06)" stroke="#fde68a" stroke-width="1.2" stroke-opacity="0.65"/>
+          <text x="32" y="29" text-anchor="middle" fill="#ffffff" font-family="'Noto Serif TC', serif" font-weight="900" font-size="18">學思</text>
+          <text x="32" y="49" text-anchor="middle" fill="#fde68a" font-family="'Noto Serif TC', serif" font-weight="900" font-size="17">軒印</text>
+        </svg>
+        <div class="footer-slogan-text">只要有心，人人都是國文神</div>
+      </div>
+
+      <div class="footer-credit serif">
+        𖤐 本系統由學思軒黃于珊、王斐亭老師規劃設計 · 版權所有 © 2027 𖤐
+      </div>
+
+      <div class="footer-tools-row">
+        <button class="footer-link-btn" onclick="exportProgressBackup()">💾 匯出學習存檔</button>
+        <button class="footer-link-btn" onclick="document.getElementById('importFileInput').click()">📂 匯入學習存檔</button>
+        <button class="footer-link-btn" onclick="toggleSoundEffect()" id="btnSoundToggle">🔊 音效：開啟</button>
+        <button class="footer-link-btn" onclick="resetAllProgress()">↺ 重置全部進度</button>
+        <input type="file" id="importFileInput" accept=".json" style="display:none" onchange="importProgressBackup(event)">
+      </div>
+    </div>
+  </footer>
+
+  <!-- 浮動回頂端與 Toast 輕提示 -->
+  <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到頂部">
+    <i data-lucide="arrow-up" style="width:20px;height:20px;"></i>
+  </button>
+  <div class="toast" id="toastBox"></div>
+
+  <!-- ==================== 載入五大卷五十篇題庫與主程式 ==================== -->
+  <script src="data/cloud-config.js"></script>
+  <script src="data/meta.js"></script>
+  <script src="data/vol01.js"></script>
+  <script src="data/vol02.js"></script>
+  <script src="data/vol03.js"></script>
+  <script src="data/vol04.js"></script>
+  <script src="data/vol05.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/passport.js"></script>
+</body>
+</html>

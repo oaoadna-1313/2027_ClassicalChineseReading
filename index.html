@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>文言文閱讀測驗練功房｜學思軒・航向偉大的國文航道</title>
-  <meta name="description" content="學思軒・龍門國中「文言文閱讀測驗練功房」整合首頁：串聯《論語》、《史記》、《世說新語》三大經典百篇闖關網站，收錄 30 大主題卷軸、300 篇精選原典選文與 1,207 題會考素養試題，支援即時跨典籍戰績同步、真人語音朗讀、全文白話翻譯、名師逐題詳解、個人錯題本與雲端學習護照。">
+  <meta name="description" content="學思軒・龍門國中「文言文閱讀測驗練功房」十大經典整合總首頁：串聯《論語》、《孟子》、《戰國策》、《史記》、《世說新語》、《古文格言》、《歷史人物典故》、《樂府詩》、《古體詩》、《近體詩》，共計 90 大主題卷軸、900 篇精選原典選文與 3,607 題會考素養試題，支援即時跨典籍戰績同步、真人語音朗讀、全文白話翻譯、名師逐題詳解、個人錯題本與雲端學習護照。">
 
   <!-- Google Fonts: 思源宋體、思源黑體與馬善政書法字體 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,7 +35,7 @@
 
       <nav class="nav-menu" aria-label="首頁主要導覽">
         <a href="#classics-section" class="nav-link">
-          <i data-lucide="book-open"></i> <span>三大典籍</span>
+          <i data-lucide="book-open"></i> <span>十大專區</span>
         </a>
         <a href="#voyage-route" class="nav-link">
           <i data-lucide="compass"></i> <span>修練航道</span>
@@ -43,9 +43,9 @@
         <a href="#features-section" class="nav-link">
           <i data-lucide="sparkles"></i> <span>練功神器</span>
         </a>
-        <button class="nav-status-pill" onclick="document.getElementById('fleet-dashboard').scrollIntoView({behavior:'smooth',block:'center'})" title="查看三典整合總戰績">
+        <button class="nav-status-pill" onclick="document.getElementById('fleet-dashboard').scrollIntoView({behavior:'smooth',block:'center'})" title="查看十典整合總戰績">
           <span class="nav-status-dot"></span>
-          <span id="navStatusText">啟航新水手 · 0/300</span>
+          <span id="navStatusText">啟航新水手 · 0/900</span>
         </button>
       </nav>
     </div>
@@ -66,7 +66,7 @@
             文言文閱讀測驗<span class="accent-gold">練功房</span>
           </h1>
           <p class="hero-subtitle">
-            集結<strong>《論語》</strong>、<strong>《史記》</strong>、<strong>《世說新語》</strong>三大會考必備經典，打造 <strong>30 大主題卷軸、300 篇精選原典、1,207 題素養試題</strong>！每篇皆備重點注釋、真人語音朗讀、交卷即時詳解與雲端學習護照，陪你從零開始一步步累積文言文實戰力。
+            集結<strong>《論語》《孟子》《戰國策》《史記》《世說新語》</strong>、<strong>《古文格言》《歷史人物典故》</strong>與<strong>《樂府詩》《古體詩》《近體詩》</strong>等 <strong>10 大經典專區</strong>，橫跨散文史傳與古典詩歌，收錄 <strong>90 大主題卷軸、900 篇精選原典、3,607 題會考素養試題</strong>！
           </p>
           <div class="hero-motto-quote serif">
             <i data-lucide="ship" style="width:18px;height:18px;color:#fbbf24;flex-shrink:0;"></i>
@@ -95,15 +95,15 @@
           </div>
           <div class="hero-visual-chips">
             <div class="visual-chip">
-              <div class="visual-chip-num serif">3 部經典</div>
-              <div class="visual-chip-label">論語・史記・世說</div>
+              <div class="visual-chip-num serif">10 大專區</div>
+              <div class="visual-chip-label">散文・典故・詩歌</div>
             </div>
             <div class="visual-chip">
-              <div class="visual-chip-num serif">300 篇</div>
-              <div class="visual-chip-label">30 大主題卷軸</div>
+              <div class="visual-chip-num serif">900 篇</div>
+              <div class="visual-chip-label">90 大主題卷軸</div>
             </div>
             <div class="visual-chip">
-              <div class="visual-chip-num serif">1,207 題</div>
+              <div class="visual-chip-num serif">3,607 題</div>
               <div class="visual-chip-label">會考素養詳解</div>
             </div>
           </div>
@@ -133,25 +133,25 @@
               <span class="fleet-student-tag" id="fleetStudentTag" style="display:none;"></span>
             </div>
             <div class="fleet-rank-title serif" id="fleetRankTitle">啟航新水手</div>
-            <div class="fleet-rank-next" id="fleetRankNext">再通關 10 篇晉升「破浪書僮」</div>
+            <div class="fleet-rank-next" id="fleetRankNext">再通關 20 篇晉升「破浪書僮」</div>
           </div>
         </div>
 
         <div class="fleet-metric">
           <div class="fleet-metric-label">
             <i data-lucide="flag" style="width:14px;height:14px;color:var(--ocean-primary);"></i>
-            三典總通關進度
+            十典總通關進度
           </div>
-          <div class="fleet-metric-val"><strong id="fleetClearedVal">0</strong> <span>/ 300 篇</span></div>
+          <div class="fleet-metric-val"><strong id="fleetClearedVal">0</strong> <span>/ 900 篇</span></div>
           <div class="progress-track"><div class="progress-fill" id="fleetClearedBar" style="width:0%"></div></div>
         </div>
 
         <div class="fleet-metric">
           <div class="fleet-metric-label">
             <i data-lucide="star" style="width:14px;height:14px;color:var(--gold-primary);"></i>
-            三典累計星數
+            十典累計星數
           </div>
-          <div class="fleet-metric-val" style="color:var(--gold-primary);"><strong id="fleetStarsVal">0</strong> <span>/ 900 ★</span></div>
+          <div class="fleet-metric-val" style="color:var(--gold-primary);"><strong id="fleetStarsVal">0</strong> <span>/ 2,700 ★</span></div>
           <div class="progress-track"><div class="progress-fill gold" id="fleetStarsBar" style="width:0%"></div></div>
         </div>
 
@@ -161,28 +161,44 @@
             全航道平均答對率
           </div>
           <div class="fleet-metric-val" style="color:#047857;"><strong id="fleetAccVal">--</strong></div>
-          <div class="fleet-metric-sub" id="fleetExtraSub">點選下方任一典籍立即展開航程</div>
+          <div class="fleet-metric-sub" id="fleetExtraSub">點選下方任一專區立即展開航程</div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 三大經典文言航道入口 ==================== -->
-    <section id="classics-section" aria-label="三大經典文言文閱測入口">
+    <!-- ==================== 十大經典文言航道入口 ==================== -->
+    <section id="classics-section" aria-label="十大經典文言文閱測入口">
       <div class="section-header">
         <div>
           <div class="section-kicker">
             <i data-lucide="compass" style="width:15px;height:15px;"></i>
-            三大經典航道・一鍵直達闖關殿堂
+            十大經典航道・一鍵直達闖關殿堂
           </div>
-          <h2 class="section-title serif">選擇你的文言文修練典籍</h2>
-          <p class="section-desc">點選任一部經典即可進入專屬百篇闖關網站，所有答題紀錄、星數與錯題本皆自動於本機同步彙整。</p>
+          <h2 class="section-title serif">選擇你的文言文與詩歌修練專區</h2>
+          <p class="section-desc">涵蓋散文史傳、名句典故與古典詩歌三大體系，所有答題紀錄、星數與錯題本皆自動於本機即時彙整。</p>
+        </div>
+      </div>
+
+      <!-- 分類篩選與即時關鍵字搜尋工具列 -->
+      <div class="catalog-toolbar">
+        <div class="goal-filter-bar" role="group" aria-label="依體裁分類篩選專區">
+          <button class="goal-pill active" onclick="filterByCategory('all', this)">🌟 全部專區 (10)</button>
+          <button class="goal-pill" onclick="filterByCategory('prose', this)">📜 經典散文史傳 (5)</button>
+          <button class="goal-pill" onclick="filterByCategory('idioms', this)">💎 格言與人物典故 (2)</button>
+          <button class="goal-pill" onclick="filterByCategory('poetry', this)">🎵 古典韻文詩歌 (3)</button>
         </div>
 
-        <div class="goal-filter-bar" role="group" aria-label="依學習目標推薦典籍">
-          <button class="goal-pill active" onclick="filterByGoal('all', this)">全部典籍 (3)</button>
-          <button class="goal-pill" onclick="filterByGoal('beginner', this)">🌱 新手打底</button>
-          <button class="goal-pill" onclick="filterByGoal('story', this)">🔥 故事史傳控</button>
-          <button class="goal-pill" onclick="filterByGoal('wit', this)">✨ 機智短篇控</button>
+        <div class="catalog-search-wrap">
+          <i data-lucide="search"></i>
+          <input
+            type="text"
+            id="catalogSearchInput"
+            class="catalog-search-input"
+            placeholder="搜尋典籍、卷軸或名篇（如：鴻門宴、木蘭、揠苗）"
+            oninput="onCatalogSearch(this.value)"
+            aria-label="搜尋典籍或篇目關鍵字"
+          >
+          <button class="catalog-search-clear" id="searchClearBtn" onclick="clearSearch()" title="清除搜尋">✕</button>
         </div>
       </div>
 
@@ -191,231 +207,8 @@
         <span id="goalTipText"></span>
       </div>
 
-      <div class="books-grid">
-
-        <!-- 卡片 1：《論語》閱測 -->
-        <article class="book-card" data-book="lunyu">
-          <div class="book-card-banner">
-            <div class="book-watermark calligraphy">論語</div>
-            <div class="book-banner-top">
-              <span class="book-era-pill">春秋・儒家語錄</span>
-              <span class="book-recommend-tag">🌱 入門打底首選</span>
-            </div>
-            <div class="book-banner-head">
-              <svg class="book-seal-svg" viewBox="0 0 64 64" aria-label="論語學思軒印">
-                <rect x="3" y="3" width="58" height="58" rx="10" fill="#1e3a5f" stroke="#fde68a" stroke-width="2.5"/>
-                <rect x="8" y="8" width="48" height="48" rx="6" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-opacity="0.85"/>
-                <text x="32" y="29" text-anchor="middle" fill="#ffffff" font-family="'Noto Serif TC', serif" font-weight="900" font-size="18">論語</text>
-                <text x="32" y="49" text-anchor="middle" fill="#fde68a" font-family="'Noto Serif TC', serif" font-weight="900" font-size="16">百篇</text>
-              </svg>
-              <div>
-                <h3 class="book-name serif">挑戰百篇《論語》</h3>
-                <div class="book-tagline">杏壇儒學・會考文言闖關殿堂</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="book-card-body">
-            <div class="book-meta-strip">
-              <div class="meta-pill-box"><strong>10 卷</strong><span>主題卷軸</span></div>
-              <div class="meta-pill-box"><strong>100 篇</strong><span>原典選文</span></div>
-              <div class="meta-pill-box"><strong>400 題</strong><span>會考素養</span></div>
-            </div>
-
-            <p class="book-desc">
-              精選橫跨《論語》全二十篇的經典語錄與高頻成語，結合二十篇總覽速查、名／字互見對照與君子小人對舉破題心法，穩固文言文核心底氣！
-            </p>
-
-            <div class="book-tags">
-              <span class="book-tag">學而時習</span>
-              <span class="book-tag">吾日三省</span>
-              <span class="book-tag">和而不同</span>
-              <span class="book-tag">簞食瓢飲</span>
-              <span class="book-tag">因材施教</span>
-            </div>
-
-            <div class="book-progress-box">
-              <div class="book-progress-top">
-                <span class="book-rank-label"><i data-lucide="award" style="width:14px;height:14px;color:#1e3a5f;"></i> <span id="rank-lunyu">杏壇蒙童</span></span>
-                <span class="book-stars-label" id="stars-lunyu">0 / 300 ★</span>
-              </div>
-              <div class="book-progress-track">
-                <div class="book-progress-fill" id="bar-lunyu" style="width:0%"></div>
-              </div>
-              <div class="book-progress-meta">
-                <span id="meta-left-lunyu">已通關 0 / 100 篇 (0%)</span>
-                <span id="meta-right-lunyu">尚未啟航</span>
-              </div>
-            </div>
-
-            <div class="book-actions">
-              <a href="lunyu/index.html" class="btn-enter-book">
-                <i data-lucide="swords" style="width:17px;height:17px;"></i>
-                <span id="cta-lunyu">進入《論語》練功房</span>
-                <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
-              </a>
-              <div class="book-sub-actions">
-                <button class="btn-book-outline" onclick="openVolumeModal('lunyu')">
-                  <i data-lucide="list-tree" style="width:15px;height:15px;"></i>
-                  預覽十大卷軸目錄
-                </button>
-                <a href="lunyu/index.html" target="_blank" rel="noopener" class="btn-book-outline" title="於新分頁開啟《論語》閱測">
-                  <i data-lucide="external-link" style="width:15px;height:15px;"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 卡片 2：《史記》閱測 -->
-        <article class="book-card" data-book="shiji">
-          <div class="book-card-banner">
-            <div class="book-watermark calligraphy">史記</div>
-            <div class="book-banner-top">
-              <span class="book-era-pill">先秦至西漢・史傳文學</span>
-              <span class="book-recommend-tag">🔥 故事史傳必挑戰</span>
-            </div>
-            <div class="book-banner-head">
-              <svg class="book-seal-svg" viewBox="0 0 64 64" aria-label="史記學思軒印">
-                <rect x="3" y="3" width="58" height="58" rx="10" fill="#991b1b" stroke="#fde68a" stroke-width="2.5"/>
-                <rect x="8" y="8" width="48" height="48" rx="6" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-opacity="0.85"/>
-                <text x="32" y="29" text-anchor="middle" fill="#fffbeb" font-family="'Noto Serif TC', serif" font-weight="900" font-size="18">史記</text>
-                <text x="32" y="49" text-anchor="middle" fill="#fde68a" font-family="'Noto Serif TC', serif" font-weight="900" font-size="16">百篇</text>
-              </svg>
-              <div>
-                <h3 class="book-name serif">挑戰百篇《史記》</h3>
-                <div class="book-tagline">太史公筆・國中會考文言闖關殿堂</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="book-card-body">
-            <div class="book-meta-strip">
-              <div class="meta-pill-box"><strong>10 卷</strong><span>歷史卷軸</span></div>
-              <div class="meta-pill-box"><strong>100 篇</strong><span>經典史傳</span></div>
-              <div class="meta-pill-box"><strong>407 題</strong><span>會考素養</span></div>
-            </div>
-
-            <p class="book-desc">
-              縱橫先秦哲思、春秋吳越、戰國四君、刺客游俠至楚漢爭霸與漢初名臣，透過精彩歷史情節鍛鍊主語還原、人物辨析與長文推論力！
-            </p>
-
-            <div class="book-tags">
-              <span class="book-tag">完璧歸趙</span>
-              <span class="book-tag">負荊請罪</span>
-              <span class="book-tag">鴻門宴</span>
-              <span class="book-tag">破釜沉舟</span>
-              <span class="book-tag">細柳治軍</span>
-            </div>
-
-            <div class="book-progress-box">
-              <div class="book-progress-top">
-                <span class="book-rank-label"><i data-lucide="award" style="width:14px;height:14px;color:#991b1b;"></i> <span id="rank-shiji">史館書僮</span></span>
-                <span class="book-stars-label" id="stars-shiji">0 / 300 ★</span>
-              </div>
-              <div class="book-progress-track">
-                <div class="book-progress-fill" id="bar-shiji" style="width:0%"></div>
-              </div>
-              <div class="book-progress-meta">
-                <span id="meta-left-shiji">已通關 0 / 100 篇 (0%)</span>
-                <span id="meta-right-shiji">尚未啟航</span>
-              </div>
-            </div>
-
-            <div class="book-actions">
-              <a href="shiji/index.html" class="btn-enter-book">
-                <i data-lucide="swords" style="width:17px;height:17px;"></i>
-                <span id="cta-shiji">進入《史記》練功房</span>
-                <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
-              </a>
-              <div class="book-sub-actions">
-                <button class="btn-book-outline" onclick="openVolumeModal('shiji')">
-                  <i data-lucide="list-tree" style="width:15px;height:15px;"></i>
-                  預覽十大卷軸目錄
-                </button>
-                <a href="shiji/index.html" target="_blank" rel="noopener" class="btn-book-outline" title="於新分頁開啟《史記》閱測">
-                  <i data-lucide="external-link" style="width:15px;height:15px;"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 卡片 3：《世說新語》閱測 -->
-        <article class="book-card" data-book="shishuo">
-          <div class="book-card-banner">
-            <div class="book-watermark calligraphy">世說</div>
-            <div class="book-banner-top">
-              <span class="book-era-pill">漢末至東晉・志人小說</span>
-              <span class="book-recommend-tag">✨ 機智短篇超有趣</span>
-            </div>
-            <div class="book-banner-head">
-              <svg class="book-seal-svg" viewBox="0 0 64 64" aria-label="世說新語學思軒印">
-                <rect x="3" y="3" width="58" height="58" rx="10" fill="#0f766e" stroke="#ccfbf1" stroke-width="2.5"/>
-                <rect x="8" y="8" width="48" height="48" rx="6" fill="none" stroke="#e0f2fe" stroke-width="1.4" stroke-opacity="0.88"/>
-                <text x="32" y="29" text-anchor="middle" fill="#ffffff" font-family="'Noto Serif TC', serif" font-weight="900" font-size="18">世說</text>
-                <text x="32" y="49" text-anchor="middle" fill="#ccfbf1" font-family="'Noto Serif TC', serif" font-weight="900" font-size="16">百篇</text>
-              </svg>
-              <div>
-                <h3 class="book-name serif">挑戰百篇《世說新語》</h3>
-                <div class="book-tagline">魏晉風流・會考文言闖關殿堂</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="book-card-body">
-            <div class="book-meta-strip">
-              <div class="meta-pill-box"><strong>10 卷</strong><span>主題卷軸</span></div>
-              <div class="meta-pill-box"><strong>100 篇</strong><span>志人軼事</span></div>
-              <div class="meta-pill-box"><strong>400 題</strong><span>會考素養</span></div>
-            </div>
-
-            <p class="book-desc">
-              收錄南朝劉義慶筆下最雋永的魏晉名士言行，整合三十六門類目速查，從童蒙夙慧、言語機鋒到排調幽默，輕鬆攻克會考常出志人短文！
-            </p>
-
-            <div class="book-tags">
-              <span class="book-tag">小時了了</span>
-              <span class="book-tag">管寧割席</span>
-              <span class="book-tag">坦腹東床</span>
-              <span class="book-tag">雪夜訪戴</span>
-              <span class="book-tag">望梅止渴</span>
-            </div>
-
-            <div class="book-progress-box">
-              <div class="book-progress-top">
-                <span class="book-rank-label"><i data-lucide="award" style="width:14px;height:14px;color:#0f766e;"></i> <span id="rank-shishuo">竹林初客</span></span>
-                <span class="book-stars-label" id="stars-shishuo">0 / 300 ★</span>
-              </div>
-              <div class="book-progress-track">
-                <div class="book-progress-fill" id="bar-shishuo" style="width:0%"></div>
-              </div>
-              <div class="book-progress-meta">
-                <span id="meta-left-shishuo">已通關 0 / 100 篇 (0%)</span>
-                <span id="meta-right-shishuo">尚未啟航</span>
-              </div>
-            </div>
-
-            <div class="book-actions">
-              <a href="shishuo/index.html" class="btn-enter-book">
-                <i data-lucide="swords" style="width:17px;height:17px;"></i>
-                <span id="cta-shishuo">進入《世說新語》練功房</span>
-                <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
-              </a>
-              <div class="book-sub-actions">
-                <button class="btn-book-outline" onclick="openVolumeModal('shishuo')">
-                  <i data-lucide="list-tree" style="width:15px;height:15px;"></i>
-                  預覽十大卷軸目錄
-                </button>
-                <a href="shishuo/index.html" target="_blank" rel="noopener" class="btn-book-outline" title="於新分頁開啟《世說新語》閱測">
-                  <i data-lucide="external-link" style="width:15px;height:15px;"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-      </div>
+      <!-- 由 hub.js 依分類動態渲染全部 10 部經典卡片 -->
+      <div id="catalogContainer"></div>
     </section>
 
     <!-- ==================== 推薦修練航道 ==================== -->
@@ -427,32 +220,32 @@
             循序漸進・三階段航線攻略
           </div>
           <h2 class="section-title serif">怎麼練最有效？文言航道三部曲</h2>
-          <p class="section-desc">每天只需花 5～8 分鐘完成 1～2 篇，搭配「重點注釋 → 獨立作答 → 白話對照與錯題複習」，文言語感就會自然養成！</p>
+          <p class="section-desc">每天只需花 5～8 分鐘完成 1～2 篇，搭配「重點注釋 → 獨立作答 → 白話對照與錯題複習」，文言與詩歌語感自然養成！</p>
         </div>
       </div>
 
       <div class="route-grid">
         <div class="route-step-card step-1">
-          <span class="route-step-badge">第一航段・奠基語感</span>
-          <h3 class="route-step-title serif">《論語》掌握實詞與對舉句式</h3>
+          <span class="route-step-badge">第一航段・名句奠基</span>
+          <h3 class="route-step-title serif">《論語》《孟子》《古文格言》</h3>
           <p class="route-step-text">
-            從簡練的語錄體出發，熟悉高頻古今異義字與「君子／小人」對比結構，搭配二十篇速查，快速建立會考文言基礎盤。
+            從語錄體、生動寓言與對偶格言出發，打穩高頻文言實詞、通假字與說理結構，同時累積會考作文引經據典的必備佳句庫。
           </p>
         </div>
 
         <div class="route-step-card step-2">
-          <span class="route-step-badge">第二航段・長文敘事</span>
-          <h3 class="route-step-title serif">《史記》修練主語還原與推理</h3>
+          <span class="route-step-badge">第二航段・史傳典故</span>
+          <h3 class="route-step-title serif">《戰國策》《史記》《世說新語》《歷史典故》</h3>
           <p class="route-step-text">
-            藉由精彩歷史人物列傳，練習在長段落對話中追蹤人物稱謂、補回省略主語，全面突破會考中長篇文言文閱讀題組。
+            透過縱橫策論、歷史列傳與魏晉清談軼事，熟練「主語還原、人物稱謂辨析、成語原典流變」，全面突破會考中長篇敘事題組。
           </p>
         </div>
 
         <div class="route-step-card step-3">
-          <span class="route-step-badge">第三航段・雋永機鋒</span>
-          <h3 class="route-step-title serif">《世說新語》精熟典故與弦外之音</h3>
+          <span class="route-step-badge">第三航段・韻文詩歌</span>
+          <h3 class="route-step-title serif">《樂府詩》《古體詩》《近體詩》</h3>
           <p class="route-step-text">
-            結合三十六門類目速查，讀懂魏晉名士言外機趣與成語原典本義，把會考最愛考的志人短文轉化為穩拿分強項。
+            貫穿漢魏民歌、古詩十九首、盛唐歌行至唐宋絕律名作，精熟起興雙關、押韻對仗與季節意象，輕鬆攻克會考韻文鑑賞題。
           </p>
         </div>
       </div>
@@ -464,7 +257,7 @@
         <div>
           <div class="section-kicker">
             <i data-lucide="sparkles" style="width:15px;height:15px;"></i>
-            三典共用・全方位互動學習體驗
+            十典共用・全方位互動學習體驗
           </div>
           <h2 class="section-title serif">練功房六大必備神器</h2>
         </div>
@@ -515,7 +308,7 @@
           <div class="feature-icon"><i data-lucide="cloud" style="width:20px;height:20px;"></i></div>
           <div>
             <h3 class="serif">免傳檔通行碼與雲端同步</h3>
-            <p>換裝置也不怕進度消失！支援進度通行碼跨裝置接關，亦可於本首頁頁尾一鍵備份三典總存檔。</p>
+            <p>換裝置也不怕進度消失！支援進度通行碼跨裝置接關，亦可於本首頁頁尾一鍵備份十典總存檔。</p>
           </div>
         </div>
       </div>
@@ -523,11 +316,11 @@
 
   </main>
 
-  <!-- ==================== 十卷目錄預覽 Modal ==================== -->
+  <!-- ==================== 卷軸目錄預覽 Modal ==================== -->
   <div class="modal-backdrop" id="volModal" role="dialog" aria-modal="true" aria-labelledby="volModalTitle">
     <div class="modal-dialog">
       <div class="modal-header" id="volModalHeader">
-        <h3 class="serif" id="volModalTitle">十大主題卷軸總覽</h3>
+        <h3 class="serif" id="volModalTitle">主題卷軸總覽</h3>
         <button class="modal-close-btn" onclick="closeVolumeModal()" aria-label="關閉視窗">
           <i data-lucide="x" style="width:18px;height:18px;"></i>
         </button>
@@ -592,8 +385,8 @@
       </div>
 
       <div class="footer-tools-row">
-        <button class="footer-link-btn" onclick="exportAllBooksBackup()">💾 匯出三典總存檔</button>
-        <button class="footer-link-btn" onclick="document.getElementById('hubImportInput').click()">📂 匯入三典總存檔</button>
+        <button class="footer-link-btn" onclick="exportAllBooksBackup()">💾 匯出十典總存檔</button>
+        <button class="footer-link-btn" onclick="document.getElementById('hubImportInput').click()">📂 匯入整合總存檔</button>
         <button class="footer-link-btn" onclick="manualRefreshStats()">🔄 重新整理戰績</button>
         <input type="file" id="hubImportInput" accept=".json" style="display:none" onchange="importAllBooksBackup(event)">
       </div>

@@ -1,6 +1,6 @@
 /* =========================================================
    文言文閱讀測驗練功房｜學思軒・航向偉大的國文航道
-   整合首頁樣式表 (Maritime Scholarly Aesthetic)
+   十大經典整合總首頁樣式表 (Maritime Scholarly Aesthetic)
    ========================================================= */
 :root {
   --ocean-deep: #0c3559;
@@ -15,25 +15,6 @@
   --gold-soft: #fef3c7;
   --gold-border: #fcd34d;
 
-  /* 三大典籍專屬色票（與子網站完全同步） */
-  --lunyu-primary: #1e3a5f;
-  --lunyu-dark: #142947;
-  --lunyu-accent: #b45309;
-  --lunyu-soft: #eff6ff;
-  --lunyu-border: #bfdbfe;
-
-  --shiji-primary: #991b1b;
-  --shiji-dark: #7f1d1d;
-  --shiji-accent: #b45309;
-  --shiji-soft: #fef2f2;
-  --shiji-border: #fecaca;
-
-  --shishuo-primary: #0f766e;
-  --shishuo-dark: #115e59;
-  --shishuo-accent: #6d28d9;
-  --shishuo-soft: #f0fdfa;
-  --shishuo-border: #99f6e4;
-
   --dark: #1c1917;
   --dark-soft: #292524;
   --slate: #44403c;
@@ -47,7 +28,7 @@
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 22px;
-  --radius-xl: 28px;
+  --radius-xl: 26px;
 
   --shadow-sm: 0 2px 10px rgba(12, 53, 89, 0.06);
   --shadow-md: 0 12px 28px -6px rgba(12, 53, 89, 0.1), 0 4px 12px -4px rgba(0, 0, 0, 0.05);
@@ -76,7 +57,7 @@ body {
     radial-gradient(circle at 6% 10%, rgba(2, 132, 199, 0.07) 0%, transparent 42%),
     radial-gradient(circle at 92% 16%, rgba(180, 83, 9, 0.07) 0%, transparent 40%),
     radial-gradient(circle at 88% 82%, rgba(15, 118, 110, 0.06) 0%, transparent 44%),
-    radial-gradient(circle at 12% 85%, rgba(153, 27, 27, 0.05) 0%, transparent 42%);
+    radial-gradient(circle at 12% 85%, rgba(88, 28, 135, 0.05) 0%, transparent 42%);
   background-attachment: fixed;
 }
 
@@ -97,7 +78,7 @@ header {
 }
 
 .nav-container {
-  max-width: 1320px;
+  max-width: 1340px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -233,7 +214,7 @@ header {
 .hero-section {
   position: relative;
   overflow: hidden;
-  padding: 2.6rem 1.25rem 3.4rem;
+  padding: 2.5rem 1.25rem 3.4rem;
   background:
     linear-gradient(155deg, #0b2d4d 0%, #0f4c75 46%, #146c94 78%, #1a83b0 100%);
   color: #ffffff;
@@ -282,7 +263,7 @@ header {
 .hero-container {
   position: relative;
   z-index: 2;
-  max-width: 1320px;
+  max-width: 1340px;
   margin: 0 auto;
 }
 
@@ -326,10 +307,10 @@ header {
 }
 
 .hero-subtitle {
-  font-size: 1.02rem;
+  font-size: 1.01rem;
   color: rgba(240, 249, 255, 0.92);
   line-height: 1.82;
-  max-width: 600px;
+  max-width: 615px;
   margin-bottom: 1.2rem;
 }
 
@@ -462,7 +443,7 @@ header {
 .main-content {
   flex: 1;
   width: 100%;
-  max-width: 1320px;
+  max-width: 1340px;
   margin: 0 auto;
   padding: 0 1.25rem 4rem;
 }
@@ -471,7 +452,7 @@ header {
   margin-top: -1.35rem;
   position: relative;
   z-index: 10;
-  margin-bottom: 2.6rem;
+  margin-bottom: 2.5rem;
 }
 
 .fleet-dashboard {
@@ -597,14 +578,14 @@ header {
   background: linear-gradient(90deg, #d97706, #f59e0b, #fbbf24);
 }
 
-/* ==================== 區塊標題通用樣式 ==================== */
+/* ==================== 區塊標題與篩選搜尋工具列 ==================== */
 .section-header {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.1rem;
 }
 
 .section-kicker {
@@ -632,11 +613,25 @@ header {
   margin-top: 0.22rem;
 }
 
-/* 導向篩選膠囊 */
+/* 篩選與搜尋整合列 */
+.catalog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.78rem 1rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.25rem;
+}
+
 .goal-filter-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .goal-pill {
@@ -646,7 +641,7 @@ header {
   font-family: inherit;
   font-size: 0.84rem;
   font-weight: 700;
-  padding: 0.45rem 0.95rem;
+  padding: 0.44rem 0.92rem;
   border-radius: 999px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -668,16 +663,71 @@ header {
   box-shadow: 0 4px 12px rgba(12, 53, 89, 0.2);
 }
 
+.catalog-search-wrap {
+  position: relative;
+  min-width: 250px;
+  flex: 1;
+  max-width: 340px;
+}
+
+.catalog-search-wrap svg {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--gray);
+  pointer-events: none;
+}
+
+.catalog-search-input {
+  width: 100%;
+  padding: 0.5rem 2.1rem 0.5rem 2.35rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: #fafaf9;
+  font-family: inherit;
+  font-size: 0.86rem;
+  color: var(--dark);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.catalog-search-input:focus {
+  border-color: var(--ocean-bright);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+}
+
+.catalog-search-clear {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--gray);
+  cursor: pointer;
+  font-size: 0.88rem;
+  display: none;
+  padding: 0.15rem 0.3rem;
+}
+
+.catalog-search-clear.show {
+  display: inline-block;
+}
+
 .goal-tip-banner {
   display: none;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.8rem 1.15rem;
+  padding: 0.78rem 1.15rem;
   border-radius: var(--radius-md);
   background: linear-gradient(135deg, #f0f9ff, #fffbeb);
   border: 1px solid #bae6fd;
   color: var(--ocean-deep);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   margin-bottom: 1.25rem;
 }
@@ -686,12 +736,54 @@ header {
   display: flex;
 }
 
-/* ==================== 三大典籍旗艦卡片 ==================== */
+/* 分區小標題 */
+.category-group {
+  margin-bottom: 2.5rem;
+}
+
+.category-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 2px solid rgba(12, 53, 89, 0.1);
+}
+
+.category-group-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.22rem;
+  font-weight: 900;
+  color: var(--ocean-deep);
+}
+
+.category-count-badge {
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.18rem 0.68rem;
+  border-radius: 999px;
+  background: var(--ocean-soft);
+  color: var(--ocean-primary);
+}
+
+/* ==================== 十大典籍旗艦卡片 ==================== */
 .books-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.55rem;
-  margin-bottom: 3.4rem;
+  gap: 1.4rem;
+}
+
+.empty-search-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: #ffffff;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--slate);
+  margin-bottom: 2.5rem;
 }
 
 .book-card {
@@ -703,50 +795,28 @@ header {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, opacity 0.28s ease;
+  transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
 }
 
 .book-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-5px);
   box-shadow: var(--shadow-lg);
-}
-
-.book-card.dimmed {
-  opacity: 0.58;
-  transform: scale(0.985);
-}
-
-.book-card.highlighted {
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.55), var(--shadow-lg);
-  transform: translateY(-4px);
+  border-color: var(--card-primary, var(--ocean-primary));
 }
 
 .book-card-banner {
   position: relative;
-  padding: 1.55rem 1.5rem 1.35rem;
+  padding: 1.38rem 1.4rem 1.2rem;
   color: #ffffff;
   overflow: hidden;
+  background: var(--card-gradient, linear-gradient(135deg, #142947, #1e3a5f));
 }
-
-.book-card[data-book="lunyu"] .book-card-banner {
-  background: linear-gradient(135deg, #142947 0%, #1e3a5f 60%, #2b548a 100%);
-}
-.book-card[data-book="shiji"] .book-card-banner {
-  background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 58%, #b45309 100%);
-}
-.book-card[data-book="shishuo"] .book-card-banner {
-  background: linear-gradient(135deg, #115e59 0%, #0f766e 56%, #5b21b6 100%);
-}
-
-.book-card[data-book="lunyu"]:hover { border-color: var(--lunyu-primary); }
-.book-card[data-book="shiji"]:hover { border-color: var(--shiji-primary); }
-.book-card[data-book="shishuo"]:hover { border-color: var(--shishuo-primary); }
 
 .book-watermark {
   position: absolute;
-  right: 0.65rem;
-  bottom: -0.6rem;
-  font-size: 5.5rem;
+  right: 0.55rem;
+  bottom: -0.55rem;
+  font-size: 5rem;
   color: rgba(255, 255, 255, 0.11);
   line-height: 1;
   pointer-events: none;
@@ -757,19 +827,20 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.6rem;
-  margin-bottom: 0.9rem;
+  gap: 0.5rem;
+  margin-bottom: 0.82rem;
   position: relative;
   z-index: 2;
+  flex-wrap: wrap;
 }
 
 .book-era-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.74rem;
+  gap: 0.3rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  padding: 0.22rem 0.7rem;
+  padding: 0.2rem 0.65rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.18);
   border: 1px solid rgba(255, 255, 255, 0.28);
@@ -778,9 +849,9 @@ header {
 }
 
 .book-recommend-tag {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 800;
-  padding: 0.2rem 0.65rem;
+  padding: 0.18rem 0.6rem;
   border-radius: 999px;
   background: #fef08a;
   color: #78350f;
@@ -789,34 +860,34 @@ header {
 .book-banner-head {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.85rem;
   position: relative;
   z-index: 2;
 }
 
 .book-seal-svg {
-  width: 54px;
-  height: 54px;
+  width: 52px;
+  height: 52px;
   flex-shrink: 0;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.22));
 }
 
 .book-name {
-  font-size: 1.52rem;
+  font-size: 1.38rem;
   font-weight: 900;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
   line-height: 1.25;
 }
 
 .book-tagline {
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.88);
-  margin-top: 0.2rem;
+  margin-top: 0.18rem;
   font-weight: 500;
 }
 
 .book-card-body {
-  padding: 1.35rem 1.5rem 1.5rem;
+  padding: 1.2rem 1.35rem 1.35rem;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -825,77 +896,64 @@ header {
 .book-meta-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
-  margin-bottom: 1rem;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
 }
 
 .meta-pill-box {
   background: #f8fafc;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 0.45rem 0.5rem;
+  border-radius: 11px;
+  padding: 0.4rem 0.45rem;
   text-align: center;
 }
 
 .meta-pill-box strong {
   display: block;
-  font-size: 1rem;
+  font-size: 0.96rem;
   font-weight: 900;
   color: var(--dark);
   line-height: 1.2;
 }
 
 .meta-pill-box span {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--gray);
   font-weight: 600;
 }
 
 .book-desc {
-  font-size: 0.9rem;
+  font-size: 0.87rem;
   color: var(--slate);
-  line-height: 1.72;
-  margin-bottom: 0.95rem;
+  line-height: 1.68;
+  margin-bottom: 0.85rem;
 }
 
 .book-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.42rem;
-  margin-bottom: 1.15rem;
+  gap: 0.38rem;
+  margin-bottom: 1.05rem;
 }
 
 .book-tag {
-  font-size: 0.75rem;
+  font-size: 0.73rem;
   font-weight: 700;
-  padding: 0.2rem 0.62rem;
+  padding: 0.17rem 0.58rem;
   border-radius: 999px;
-}
-
-.book-card[data-book="lunyu"] .book-tag {
-  background: var(--lunyu-soft);
-  color: var(--lunyu-primary);
-  border: 1px solid var(--lunyu-border);
-}
-.book-card[data-book="shiji"] .book-tag {
-  background: var(--shiji-soft);
-  color: var(--shiji-primary);
-  border: 1px solid var(--shiji-border);
-}
-.book-card[data-book="shishuo"] .book-tag {
-  background: var(--shishuo-soft);
-  color: var(--shishuo-primary);
-  border: 1px solid var(--shishuo-border);
+  background: var(--card-soft, #f0f9ff);
+  color: var(--card-primary, #1e3a5f);
+  border: 1px solid var(--card-border, #bfdbfe);
 }
 
 /* 單本即時進度盒 */
 .book-progress-box {
   background: #faf9f6;
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 0.85rem 1rem;
+  border-radius: 13px;
+  padding: 0.78rem 0.92rem;
   margin-top: auto;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1rem;
 }
 
 .book-progress-top {
@@ -903,20 +961,20 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.32rem;
 }
 
 .book-rank-label {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 800;
   color: var(--dark);
   display: inline-flex;
   align-items: center;
-  gap: 0.32rem;
+  gap: 0.3rem;
 }
 
 .book-stars-label {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 800;
   color: var(--gold-primary);
 }
@@ -927,24 +985,21 @@ header {
   background: #e7e5e4;
   border-radius: 999px;
   overflow: hidden;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.4rem;
 }
 
 .book-progress-fill {
   height: 100%;
   border-radius: 999px;
+  background: var(--card-bar, linear-gradient(90deg, #1e3a5f, #3b82f6));
   transition: width 0.55s ease;
 }
-
-.book-card[data-book="lunyu"] .book-progress-fill { background: linear-gradient(90deg, #1e3a5f, #3b82f6); }
-.book-card[data-book="shiji"] .book-progress-fill { background: linear-gradient(90deg, #991b1b, #d97706); }
-.book-card[data-book="shishuo"] .book-progress-fill { background: linear-gradient(90deg, #0f766e, #7c3aed); }
 
 .book-progress-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   color: var(--gray);
   font-weight: 600;
 }
@@ -953,38 +1008,27 @@ header {
 .book-actions {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.5rem;
 }
 
 .btn-enter-book {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.42rem;
   width: 100%;
-  padding: 0.82rem 1.15rem;
-  border-radius: 14px;
+  padding: 0.76rem 1rem;
+  border-radius: 13px;
   font-family: inherit;
-  font-size: 0.96rem;
+  font-size: 0.92rem;
   font-weight: 800;
   color: #ffffff;
   text-decoration: none;
   border: none;
   cursor: pointer;
+  background: var(--card-btn, linear-gradient(135deg, #1e3a5f, #254b7c));
+  box-shadow: 0 6px 14px rgba(12, 53, 89, 0.18);
   transition: all 0.22s ease;
-}
-
-.book-card[data-book="lunyu"] .btn-enter-book {
-  background: linear-gradient(135deg, #1e3a5f, #254b7c);
-  box-shadow: 0 6px 16px rgba(30, 58, 95, 0.26);
-}
-.book-card[data-book="shiji"] .btn-enter-book {
-  background: linear-gradient(135deg, #991b1b, #b91c1c);
-  box-shadow: 0 6px 16px rgba(153, 27, 27, 0.26);
-}
-.book-card[data-book="shishuo"] .btn-enter-book {
-  background: linear-gradient(135deg, #0f766e, #0d9488);
-  box-shadow: 0 6px 16px rgba(15, 118, 110, 0.26);
 }
 
 .btn-enter-book:hover {
@@ -995,7 +1039,7 @@ header {
 .book-sub-actions {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .btn-book-outline {
@@ -1003,13 +1047,13 @@ header {
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  padding: 0.55rem 0.85rem;
-  border-radius: 12px;
+  padding: 0.5rem 0.8rem;
+  border-radius: 11px;
   background: #ffffff;
   border: 1.5px solid var(--border-strong);
   color: var(--slate);
   font-family: inherit;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
@@ -1024,7 +1068,8 @@ header {
 
 /* ==================== 航道修練路線與練功心法 ==================== */
 .voyage-guide-section {
-  margin-bottom: 3.2rem;
+  margin-top: 1rem;
+  margin-bottom: 3rem;
 }
 
 .route-grid {
@@ -1057,9 +1102,9 @@ header {
   width: fit-content;
 }
 
-.route-step-card.step-1 .route-step-badge { background: var(--lunyu-soft); color: var(--lunyu-primary); }
-.route-step-card.step-2 .route-step-badge { background: var(--shiji-soft); color: var(--shiji-primary); }
-.route-step-card.step-3 .route-step-badge { background: var(--shishuo-soft); color: var(--shishuo-primary); }
+.route-step-card.step-1 .route-step-badge { background: #eff6ff; color: #1e3a5f; }
+.route-step-card.step-2 .route-step-badge { background: #fef2f2; color: #991b1b; }
+.route-step-card.step-3 .route-step-badge { background: #f3e8ff; color: #6b21a8; }
 
 .route-step-title {
   font-size: 1.12rem;
@@ -1121,7 +1166,7 @@ header {
   line-height: 1.65;
 }
 
-/* ==================== Modal 彈窗（十卷目錄預覽 / 隨機抽籤） ==================== */
+/* ==================== Modal 彈窗 ==================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1171,7 +1216,7 @@ header {
 }
 
 .modal-header h3 {
-  font-size: 1.22rem;
+  font-size: 1.2rem;
   font-weight: 900;
   display: flex;
   align-items: center;
@@ -1249,7 +1294,7 @@ header {
 }
 
 .vol-preview-title {
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   font-weight: 800;
   color: var(--dark);
 }
@@ -1282,14 +1327,14 @@ header {
 }
 
 .picker-book-name {
-  font-size: 1.65rem;
+  font-size: 1.55rem;
   font-weight: 900;
   color: var(--dark);
   margin-bottom: 0.35rem;
 }
 
 .picker-vol-suggest {
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 700;
   color: var(--ocean-primary);
   margin-bottom: 0.55rem;
@@ -1311,7 +1356,7 @@ footer {
 }
 
 .footer-container {
-  max-width: 1320px;
+  max-width: 1340px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -1420,7 +1465,7 @@ footer {
 }
 
 /* ==================== 響應式斷點 ==================== */
-@media (max-width: 1120px) {
+@media (max-width: 1140px) {
   .books-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1485,6 +1530,10 @@ footer {
   }
   .vol-preview-grid {
     grid-template-columns: 1fr;
+  }
+  .catalog-search-wrap {
+    max-width: 100%;
+    min-width: 100%;
   }
   .hero-section {
     padding: 1.8rem 1rem 3rem;
