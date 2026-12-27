@@ -582,7 +582,13 @@
     const transParagraphs = (p.translation || '').split(/\n+/).filter(Boolean);
     document.getElementById('qzTranslation').innerHTML = transParagraphs.map(seg => `<p>${escapeHtml(seg)}</p>`).join('');
     document.getElementById('qzTipsList').innerHTML = (p.tips || []).map(t => `<li>${escapeHtml(t)}</li>`).join('');
-    document.getElementById('postSubmitStudy').classList.toggle('visible', isSubmitted);
+    const studyEl = document.getElementById('postSubmitStudy');
+    if (studyEl) {
+      studyEl.classList.toggle('visible', isSubmitted);
+      studyEl.classList.remove('study-pulse');
+      const leftPanel = studyEl.closest('.passage-panel');
+      if (leftPanel && !isSubmitted) leftPanel.scrollTop = 0;
+    }
 
     // 右欄結算橫幅與交卷列
     document.getElementById('resultSummaryCard').classList.remove('visible', 'failed');
@@ -736,8 +742,22 @@
     updateHeaderAndDashboard();
     renderQuestionsList();
 
-    // 展開左欄的全文白話翻譯與答題訣竅
-    document.getElementById('postSubmitStudy').classList.add('visible');
+    // 交卷後自動收合左欄重點注釋，騰出空間並立即展開「全文白話翻譯與答題訣竅」
+    notesCollapsed = true;
+    const notesElOnSubmit = document.getElementById('qzNotesList');
+    if (notesElOnSubmit) notesElOnSubmit.classList.add('collapsed');
+    const notesIconOnSubmit = document.getElementById('notesToggleIcon');
+    if (notesIconOnSubmit) notesIconOnSubmit.textContent = '▸';
+    const notesBtnOnSubmit = document.getElementById('btnToggleNotes');
+    if (notesBtnOnSubmit) notesBtnOnSubmit.classList.remove('active');
+
+    const studyElOnSubmit = document.getElementById('postSubmitStudy');
+    if (studyElOnSubmit) {
+      studyElOnSubmit.classList.add('visible');
+      studyElOnSubmit.classList.remove('study-pulse');
+      void studyElOnSubmit.offsetWidth;
+      studyElOnSubmit.classList.add('study-pulse');
+    }
     document.getElementById('submitBar').style.display = 'none';
 
     // 更新下一篇按鈕狀態（過關後立刻解鎖！）
@@ -788,6 +808,9 @@
     playFeedbackSound(passed);
     refreshIcons();
     resCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    requestAnimationFrame(() => {
+      focusStudyPanelInLeftPane(false);
+    });
 
     // 若已設定 GAS 雲端同步與學生姓名，背景自動同步本次交卷結果至 Google 試算表
     if (window.ShishuoPassport && typeof window.ShishuoPassport.autoSyncAfterSubmit === 'function') {
@@ -808,6 +831,7 @@
     if (!currentPassage) return;
     currentAnswers = {};
     isSubmitted = false;
+    notesCollapsed = false;
     renderPassageWorkspace();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -827,9 +851,29 @@
     goAdjacentPassage(1);
   };
 
+  function focusStudyPanelInLeftPane(allowPageScroll) {
+    const el = document.getElementById('postSubmitStudy');
+    if (!el || !el.classList.contains('visible')) return;
+    const panel = el.closest('.passage-panel');
+    const isStickyScrollable = panel && window.innerWidth > 1024 && panel.scrollHeight > panel.clientHeight + 8;
+    if (isStickyScrollable) {
+      const panelRect = panel.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      const targetTop = Math.max(0, panel.scrollTop + (elRect.top - panelRect.top) - 16);
+      panel.scrollTo({ top: targetTop, behavior: 'smooth' });
+    } else if (allowPageScroll) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   window.scrollToStudyPanel = function () {
     const el = document.getElementById('postSubmitStudy');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!el) return;
+    el.classList.add('visible');
+    el.classList.remove('study-pulse');
+    void el.offsetWidth;
+    el.classList.add('study-pulse');
+    focusStudyPanelInLeftPane(true);
   };
 
   // ---------------- 閱讀輔助工具：TTS 語音朗讀、字級、注釋、收藏 ----------------
